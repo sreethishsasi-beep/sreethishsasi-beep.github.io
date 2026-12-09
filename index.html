@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dr Sreethish Sasi, MD</title>
-<meta name="claude:search" content="A personal website for an infectious diseases and internal medicine physician. Visitors read plain-language evidence notes on infections and antibiotics, browse a searchable list of published research, and send a message through a contact form. It looks like a clean medical journal with a drawn culture plate as its hero picture.">
-<meta name="description" content="Dr Sreethish Sasi, infectious diseases and internal medicine physician in Doha, Qatar. Evidence notes on infections, antibiotics and resistance, research and publications, and a way to get in touch.">
+<meta name="claude:search" content="A personal website for an infectious diseases physician and medical educator. Visitors read evidence notes, answer a daily clinical multiple-choice question, browse teaching and talks, explore a research dashboard of publications and active projects, and send a message through a contact form. It looks like a clean medical journal with a drawn culture plate as its hero picture.">
+<meta name="description" content="Dr Sreethish Sasi, infectious diseases specialist and medical educator in Doha, Qatar. Evidence notes, a daily clinical question, teaching, and a full research dashboard with every publication linked.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
 <style>
@@ -122,6 +122,48 @@ footer a{color:#fff}
 footer .soc{background:transparent;border-color:#3f7a78;color:#eaf6f5}
 .legal p{font-size:16.5px}
 [hidden]{display:none!important}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:14px;margin:18px 0 8px}
+.kpi{background:var(--paper);border-radius:14px;padding:16px 18px}
+.kpi b{display:block;font-family:"Source Serif 4",serif;font-size:clamp(28px,3.4vw,38px);line-height:1}
+.kpi span{font-size:14px;color:var(--mute)}
+.yrbars{display:grid;gap:8px;margin:10px 0 6px}
+.yb{display:grid;grid-template-columns:3.2em minmax(0,1fr) 2em;gap:10px;align-items:center;font-size:14px}
+.yb .track{display:flex;height:22px;border-radius:6px;overflow:hidden;background:var(--paper)}
+.yb .track i{display:block;height:100%}
+.yb .n{text-align:right;font-variant-numeric:tabular-nums}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute)}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+table.t{width:100%;border-collapse:collapse;font-size:15px}
+table.t th{text-align:left;font-size:13px;color:var(--mute);font-weight:600;border-bottom:2px solid var(--line);padding:8px 10px}
+table.t td{border-bottom:1px solid var(--line);padding:10px;vertical-align:top}
+.pill{display:inline-block;font-size:12.5px;font-weight:600;border-radius:999px;padding:2px 9px;white-space:nowrap;border:1px solid currentColor}
+.pill.pi{color:var(--acc)}.pill.ix{color:light-dark(#0d4f55,#7cc7bf)}.pill.nx{color:var(--mute)}
+.subnav{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 6px}
+.subnav a{font-size:15px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
+.sec{margin-top:clamp(32px,4vw,52px)}
+.tools select{min-height:46px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:16px}
+.tl{list-style:none;padding:0;margin:0;border-left:2px solid var(--line)}
+.tl li{position:relative;padding:4px 0 16px 20px}
+.tl li::before{content:"";position:absolute;left:-7px;top:10px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:3px solid var(--acc)}
+.tl .when{font-size:13.5px;color:var(--mute);font-variant-numeric:tabular-nums}
+.tl b{display:block}
+.quiz{border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,30px);max-width:760px;background:var(--bg)}
+.quiz .stem{font-size:19px;line-height:1.55}
+.opts{display:grid;gap:10px;margin:18px 0}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;min-height:52px;padding:12px 16px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);cursor:pointer;font-size:16.5px}
+.opt b{flex:none;width:28px;height:28px;border-radius:50%;display:inline-grid;place-items:center;background:var(--paper);font-size:14px}
+.opt:hover{border-color:var(--teal)}
+.opt.right{border-color:#1f8a5b;background:light-dark(#e6f5ee,#123326)}.opt.right b{background:#1f8a5b;color:#fff}
+.opt.wrong{border-color:var(--acc);background:light-dark(#fdecef,#3a1820)}
+.expl{background:var(--paper);border-radius:12px;padding:16px 20px}
+.qmeta{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:14px;color:var(--mute);margin-bottom:10px}
+.qlist{display:grid;gap:10px}
+.qlist button{display:flex;justify-content:space-between;gap:12px;text-align:left;width:100%;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--bg);cursor:pointer;font-size:16px;min-height:48px}
+.qlist button[aria-current=true]{border-color:var(--acc)}
+.idlinks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:10px}
+.idlinks a{display:block;padding:14px 16px;border:1px solid var(--line);border-radius:12px;text-decoration:none}
+.idlinks a small{display:block;color:var(--mute);font-size:13px}
+.pub .tags{margin-top:4px;display:flex;gap:6px;flex-wrap:wrap}
 @media(max-width:860px){.hero .wrap,.two,footer .wrap{grid-template-columns:minmax(0,1fr)}.plate{max-width:380px}}
 @media(max-width:600px){.top .wrap{gap:4px}nav.main{width:100%;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}nav.main::-webkit-scrollbar{display:none}nav.main a{flex:none;padding:10px}.pub{grid-template-columns:minmax(0,1fr)}.hero p.lede{font-size:17px}}
 </style>
@@ -133,7 +175,7 @@ footer .soc{background:transparent;border-color:#3f7a78;color:#eaf6f5}
     <span><b>Dr Sreethish Sasi</b><small>Infectious Diseases &amp; Internal Medicine</small></span>
   </a>
   <nav class="main" aria-label="Main">
-    <a href="#home">Home</a><a href="#evidence">Evidence notes</a><a href="#research">Research</a><a href="#about">About</a><a href="#contact">Contact</a>
+    <a href="#home">Home</a><a href="#teaching">Teaching</a><a href="#question">Daily question</a><a href="#evidence">Evidence notes</a><a href="#research">Research</a><a href="#about">About</a><a href="#contact">Contact</a>
   </nav>
 </div></header>
 
@@ -143,10 +185,10 @@ footer .soc{background:transparent;border-color:#3f7a78;color:#eaf6f5}
 <section data-view="home">
   <div class="band hero"><div class="wrap">
     <div>
-      <h1>Infections, explained with the evidence</h1>
-      <p class="lede">I'm an infectious diseases and internal medicine physician in Doha. Here I take the trials and guidelines that change how we treat infections and explain what they actually show, in plain language, with every source linked.</p>
-      <div class="cta"><a class="btn pri" href="#evidence">Read the evidence notes</a><a class="btn ghost" href="#research">See my research</a></div>
-      <div class="creds"><span>MBBS, Government Medical College Calicut</span><span>Physician in Qatar since 2017</span><span>ESCMID Local Champion, Qatar</span></div>
+      <h1>Teaching infectious diseases, one piece of evidence at a time</h1>
+      <p class="lede">I'm Dr Sreethish Sasi, an infectious diseases specialist and internal medicine physician at the Communicable Diseases Centre in Doha. I teach residents, fellows and medical students, and here I explain the trials and guidelines that change how we treat infections, with every source linked.</p>
+      <div class="cta"><a class="btn pri" href="#question">Try today's question</a><a class="btn ghost" href="#research">Research dashboard</a></div>
+      <div class="creds"><span>MBBS, CABHS (Internal Medicine)</span><span>Prof Dip ID (RCPI)</span><span>ID Fellowship (ACGME-I)</span><span>ESCMID Local Champion, Qatar</span></div>
     </div>
     <div class="plate" role="img" aria-label="Drawing of a culture plate with three antibiotic discs. Two have wide clear zones where bacteria could not grow; one has none, showing resistance.">
       <svg viewBox="-10 -44 420 492">
@@ -183,13 +225,26 @@ footer .soc{background:transparent;border-color:#3f7a78;color:#eaf6f5}
     <div class="grid" id="homeNotes"></div>
   </div></div>
 
+  <div class="band"><div class="wrap two">
+    <div>
+      <h2>A teacher first</h2>
+      <p class="mute">I coordinate educational activities for the Infectious Diseases department at the Communicable Diseases Centre, teach on the ID fellows' board review course, and run bedside teaching for residents and fellows. I also give talks and workshops for primary care, pharmacy and hospital teams across Qatar.</p>
+      <a class="btn line" href="#teaching">Teaching and talks</a>
+    </div>
+    <div class="note-box">
+      <h3>Question of the day</h3>
+      <p class="mute" id="homeQ"></p>
+      <a class="btn pri" href="#question">Answer it</a>
+    </div>
+  </div></div>
+
   <div class="band paper"><div class="wrap">
-    <div class="sechead"><div><h2>Research</h2><p class="mute">Clinical research from Qatar on tuberculosis, resistant bacteria, fungal infections and the infections that follow immunosuppression.</p></div><a class="btn line" href="#research">Publications</a></div>
+    <div class="sechead"><div><h2>Research</h2><p class="mute">Clinical research from Qatar on tuberculosis, resistant bacteria, fungal infections and the infections that follow immunosuppression.</p></div><a class="btn line" href="#research">Research dashboard</a></div>
     <div class="stats">
-      <div class="stat"><b>37</b><span>papers indexed on PubMed</span></div>
-      <div class="stat"><b>20</b><span>as first author</span></div>
-      <div class="stat"><b>2019–2026</b><span>publishing years</span></div>
-      <div class="stat"><b>3</b><span>editorial and society roles</span></div>
+      <div class="stat"><b>47</b><span>peer-reviewed publications</span></div>
+      <div class="stat"><b>42</b><span>indexed on PubMed</span></div>
+      <div class="stat"><b>26</b><span>as first author</span></div>
+      <div class="stat"><b>7</b><span>active research projects</span></div>
     </div>
   </div></div>
 
@@ -221,15 +276,77 @@ footer .soc{background:transparent;border-color:#3f7a78;color:#eaf6f5}
 <!-- RESEARCH -->
 <section data-view="research" hidden>
   <div class="band"><div class="wrap">
-    <h1>Research and publications</h1>
-    <p class="mute read">My work sits mostly in clinical infectious diseases in Qatar: tuberculosis, resistant bacteria such as MRSA, unusual bacterial and fungal infections, and infection risk in people on immune-modifying treatment. The list below is drawn from PubMed; a few earlier and non-indexed papers are not shown.</p>
-    <div class="tools">
-      <input type="search" id="pubQ" placeholder="Search titles or journals" aria-label="Search publications">
-      <button class="chip" id="pubFirst" aria-pressed="false">First author only</button>
+    <h1>Research dashboard</h1>
+    <p class="mute read">Clinical research from Qatar on tuberculosis, antimicrobial resistance, fungal and unusual bacterial infections, HIV, and infections in people on immune-modifying treatment. Every paper links to its DOI, and to PubMed where it is indexed.</p>
+    <nav class="subnav" aria-label="Research sections"><a href="#research" data-jump="rs-pubs">Publications</a><a href="#research" data-jump="rs-proj">Active projects</a><a href="#research" data-jump="rs-conf">Conference presentations</a><a href="#research" data-jump="rs-ed">Editorial and peer review</a><a href="#research" data-jump="rs-ids">Researcher profiles</a></nav>
+    <div class="kpis" id="kpis"></div>
+
+    <div class="sec"><h2>Publications by year</h2>
+      <div class="legend" id="pubLegend"></div>
+      <div class="yrbars" id="yrBars"></div>
     </div>
-    <p class="small mute" id="pubCount"></p>
-    <div id="pubList"></div>
-    <p class="small" style="margin-top:22px"><a href="https://pubmed.ncbi.nlm.nih.gov/?term=Sasi+Sreethish%5BAuthor%5D" rel="noopener">Full author search on PubMed</a></p>
+
+    <div class="sec" id="rs-proj"><h2>Current and active projects</h2>
+      <p class="mute small">Ongoing studies at Hamad Medical Corporation. Results will be added here as they are published.</p>
+      <div class="scroll"><table class="t stack"><thead><tr><th>Study</th><th>Role</th><th>Funding</th><th>Status</th></tr></thead><tbody id="projRows"></tbody></table></div>
+    </div>
+
+    <div class="sec" id="rs-pubs"><h2>Published work</h2>
+      <div class="tools">
+        <input type="search" id="pubQ" placeholder="Search titles, journals, co-authors" aria-label="Search publications">
+        <select id="pubType" aria-label="Publication type"></select>
+        <select id="pubIx" aria-label="Indexing"><option value="all">PubMed and non-PubMed</option><option value="ix">PubMed-indexed only</option><option value="nx">Not indexed in PubMed</option></select>
+        <button class="chip" id="pubFirst" aria-pressed="false">First author only</button>
+      </div>
+      <p class="small mute" id="pubCount"></p>
+      <div id="pubList"></div>
+    </div>
+
+    <div class="sec" id="rs-conf"><h2>Conference presentations</h2><ul class="tl" id="confList"></ul></div>
+
+    <div class="sec two" id="rs-ed">
+      <div><h2>Editorial roles</h2><ul class="roles" id="edList"></ul></div>
+      <div><h2>Peer review</h2><ul class="roles" id="revList"></ul>
+      <h3 style="margin-top:22px">Awards</h3><ul class="roles" id="awList"></ul></div>
+    </div>
+
+    <div class="sec" id="rs-ids"><h2>Researcher profiles</h2><div class="idlinks" id="idLinks"></div></div>
+  </div></div>
+</section>
+
+<!-- TEACHING -->
+<section data-view="teaching" hidden>
+  <div class="band hero"><div class="wrap" style="grid-template-columns:minmax(0,1fr)">
+    <div class="read">
+      <h1>Teaching and medical education</h1>
+      <p class="lede">Teaching is the part of my work I enjoy most. I coordinate the Infectious Diseases department's education programme at the Communicable Diseases Centre, sit on the ID fellowship's programme evaluation committee, and teach every week on the wards.</p>
+      <div class="cta"><a class="btn pri" href="#contact">Invite me to teach or speak</a><a class="btn ghost" href="#question">Daily question</a></div>
+    </div>
+  </div></div>
+  <div class="band"><div class="wrap two">
+    <div>
+      <h2>Educator roles</h2>
+      <ul class="roles" id="eduRoles"></ul>
+      <h2 class="sec">Topics I teach</h2>
+      <p class="mute">Tuberculosis (diagnosis, workup and reporting), infections in people on biologics and targeted therapies, antimicrobial stewardship and short-course therapy, dengue and travel-related fever, HIV, fungal infections, adult vaccination, diabetic foot infections, and how to turn a clinical question into a research proposal.</p>
+    </div>
+    <div>
+      <h2>Talks, lectures and workshops</h2>
+      <ul class="tl" id="talkList"></ul>
+    </div>
+  </div></div>
+</section>
+
+<!-- DAILY QUESTION -->
+<section data-view="question" hidden>
+  <div class="band"><div class="wrap">
+    <h1>Daily question</h1>
+    <p class="mute read">One clinical question a day on infectious diseases and internal medicine, for students, residents and anyone who likes a puzzle. Pick an answer to see the explanation and the evidence behind it.</p>
+    <div class="two" style="align-items:start">
+      <div class="quiz" id="quiz" aria-live="polite"></div>
+      <div><h2 style="font-size:24px">All questions</h2><div class="qlist" id="qList"></div>
+      <p class="small mute" style="margin-top:14px">Questions are for education only and are not advice about any individual patient.</p></div>
+    </div>
   </div></div>
 </section>
 
@@ -238,7 +355,7 @@ footer .soc{background:transparent;border-color:#3f7a78;color:#eaf6f5}
   <div class="band"><div class="wrap two">
     <div class="read">
       <h1>About me</h1>
-      <p>I'm Dr Sreethish Sasi, a physician trained in internal medicine and adult infectious diseases. I have worked at Hamad Medical Corporation in Doha since 2017, and before that I studied medicine at Government Medical College, Calicut, in Kerala.</p>
+      <p>I'm Dr Sreethish Sasi, a specialist in infectious diseases at the Communicable Diseases Centre, Hamad Medical Corporation, Doha. I studied medicine at Government Medical College, Kozhikode (Calicut), in Kerala, then trained in Qatar: an ACGME-I accredited internal medicine residency (2017–2021) followed by an ACGME-I accredited infectious diseases fellowship (2021–2024). I'm certified by the Arab Board of Health Specialties in Internal Medicine and hold the Professional Diploma in Infectious Diseases from the Royal College of Physicians of Ireland.</p>
       <p>Most of my clinical days are spent on the infections that don't follow the textbook: tuberculosis in unusual places, resistant hospital bacteria, fungal infections in people whose immune systems are under pressure, and fevers in travellers. That work drives my research, and it's also why I started writing here.</p>
       <p>A lot of what people hear about infections is either out of date or simply wrong. "Finish the whole course." "The flu shot gave me flu." "I'm allergic to penicillin." The evidence on each of these has moved, and I'd like it to reach people outside hospital meeting rooms.</p>
       <h2>How I write</h2>
@@ -248,11 +365,15 @@ footer .soc{background:transparent;border-color:#3f7a78;color:#eaf6f5}
     <div>
       <h2>Roles</h2>
       <ul class="roles">
-        <li><b>Infectious diseases and internal medicine physician</b><span class="mute">Hamad Medical Corporation, Doha, Qatar</span></li>
+        <li><b>Specialist, Infectious Diseases</b><span class="mute">Communicable Diseases Centre, Hamad Medical Corporation, since 2024</span></li>
+        <li><b>Coordinator of Educational Activities</b><span class="mute">Infectious Diseases department, CDC Qatar, since 2025</span></li>
         <li><b>ESCMID Local Champion, Qatar</b><span class="mute">2026–2029</span></li>
-        <li><b>Associate Editor</b><span class="mute">African Journal of AIDS Research</span></li>
-        <li><b>Guest Editor</b><span class="mute">JoVE (Journal of Visualized Experiments)</span></li>
-        <li><b>Research interests</b><span class="mute">Antimicrobial resistance, tuberculosis, HIV, fungal infections</span></li>
+        <li><b>Associate Editor</b><span class="mute">African Journal of AIDS Research (Taylor &amp; Francis)</span></li>
+        <li><b>Guest Editor</b><span class="mute">JoVE topical collection on diagnostics and AI for culture-negative and device-related infections</span></li>
+        <li><b>Editorial review board</b><span class="mute">Therapeutic Advances in Infectious Disease (SAGE)</span></li>
+        <li><b>ECDC observer</b><span class="mute">European Centre for Disease Prevention and Control, Stockholm, October 2026 (ESCMID-funded)</span></li>
+        <li><b>Memberships</b><span class="mute">ACP, ESCMID, ISID, Qatar Infectious Diseases Society</span></li>
+        <li><b>Languages</b><span class="mute">English, Malayalam, Hindi; conversational Tamil and Urdu; basic Arabic</span></li>
       </ul>
       <h3 style="margin-top:28px">Find me elsewhere</h3>
       <div class="socials" data-socials data-all></div>
@@ -324,7 +445,7 @@ footer .soc{background:transparent;border-color:#3f7a78;color:#eaf6f5}
 </div></footer>
 
 <script>
-const PUBS=[{"y": "2026", "t": "Adjunctive infliximab for paradoxical reactions and immune reconstitution inflammatory syndrome in central nervous system tuberculosis: a scoping review", "j": "Expert Rev Anti Infect Ther", "a": "Sasi S, Koleri J, Ittaman A et al", "f": true, "pmid": "42961299", "doi": "10.1080/14787210.2026.2758349"}, {"y": "2026", "t": "Primary cerebral pheohyphomycosis in an immunocompetent adult: A case report and review of the literature", "j": "IDCases", "a": "Hamad H, Khattab MA, Salah HE et al", "f": false, "pmid": "42965136", "doi": "10.1016/j.idcr.2026.e02808"}, {"y": "2026", "t": "Invasive Melioidosis as a Presenting Feature of Fever in a Returning Traveler: A Rare Case Report From Qatar and Review of the Literature", "j": "Clin Med Insights Case Rep", "a": "Al-Dubai H, Mohamed S, Sasi S et al", "f": false, "pmid": "43105101", "doi": "10.1177/11795476261501209"}, {"y": "2026", "t": "Emerging insights into Panton-Valentine leukocidin-producing methicillin-resistant Staphylococcus aureus in Gulf Cooperation Council countries: A scoping review", "j": "Qatar Med J", "a": "Sasi S, Omrani AS, Paul T et al", "f": true, "pmid": "42799093", "doi": "10.5339/qmj.2026.63"}, {"y": "2026", "t": "Longitudinal Plasma Proteome of Pfizer/BNT162b2 Pre- and Postbooster Vaccinated Healthy Individuals Reveals Distinct Protein Profiles upon SARS-CoV-2 Spike Protein Stimulation", "j": "J Proteome Res", "a": "Raheed T, Therachiyil L, Inchakalody V et al", "f": false, "pmid": "41631862", "doi": "10.1021/acs.jproteome.5c00962"}, {"y": "2026", "t": "A rare case of concurrent longitudinally extensive myelitis and retinal vein occlusion", "j": "IDCases", "a": "Koleri J, Al Samawi MSA, Ahmedullah HS et al", "f": false, "pmid": "41641345", "doi": "10.1016/j.idcr.2026.e02501"}, {"y": "2025", "t": "Challenging case of bacterial meningitis due to Moraxella osloensis diagnosed by 16s rRNA sequencing", "j": "Qatar Med J", "a": "Sasi S, Hamed M, Eltayeb F et al", "f": true, "pmid": "41953247", "doi": "10.5339/qmj.2025.122"}, {"y": "2025", "t": "Significance, clinical spectrum, and microbiological evaluation of Actinomyces blood stream infections", "j": "IJID Reg", "a": "Ali M, Razok A, Sasi S et al", "f": false, "pmid": "41143071", "doi": "10.1016/j.ijregi.2025.100769"}, {"y": "2025", "t": "Complicated septic arthritis of the sternoclavicular joint due to Bacteroides fragilis in a healthy middle-aged woman; A case report and literature review", "j": "IDCases", "a": "Alzibdeh AH, Aljaziri O, Nair AP et al", "f": false, "pmid": "41127464", "doi": "10.1016/j.idcr.2025.e02388"}, {"y": "2025", "t": "Epidemiological, clinical, and microbiological characteristics of listeriosis in Qatar: A retrospective study", "j": "Qatar Med J", "a": "Sasi S, Goravey W, Balushi SA et al", "f": true, "pmid": "40978187", "doi": "10.5339/qmj.2025.87"}, {"y": "2025", "t": "Central line-associated Cyberlindnera fabianii fungemia: A case report and review of diagnostic and therapeutic challenges", "j": "Qatar Med J", "a": "Sasi S, Ali GA, Salah H et al", "f": true, "pmid": "40969724", "doi": "10.5339/qmj.2025.90"}, {"y": "2025", "t": "Candida glabrata chorioamnionitis following IVF pregnancy", "j": "IDCases", "a": "Koleri J, Hamad HG, Ben Abid F et al", "f": false, "pmid": "40735449", "doi": "10.1016/j.idcr.2025.e02325"}, {"y": "2025", "t": "Emerging Insights into Corynebacterium Kroppenstedtii Complex Associated Breast Abscesses: A Retrospective Study", "j": "Infect Drug Resist", "a": "Sasi S, Hamed MMM, Abdel Hadi HEA et al", "f": true, "pmid": "40376031", "doi": "10.2147/IDR.S501554"}, {"y": "2025", "t": "Risk of Serious Infections in Patients Treated With Biologic or Targeted-synthetic Disease Modifying Antirheumatic Drugs in Qatar", "j": "Immun Inflamm Dis", "a": "Sasi S, Hadi HA, Chaponda M et al", "f": true, "pmid": "40230031", "doi": "10.1002/iid3.70195"}, {"y": "2025", "t": "Recurrent Vulvovaginal Candidiasis Caused by Fluconazole-Resistant Candida albicans: A Retrospective Study", "j": "Cureus", "a": "Sasi S, Abdelmajid A, Salah H et al", "f": true, "pmid": "40091959", "doi": "10.7759/cureus.78906"}, {"y": "2025", "t": "Cardiac tamponade due to influenza B infection in a young immunocompetent female: A case report and review of literature", "j": "Qatar Med J", "a": "Sasi S, Ben Abid F, Altayeb Alamin M et al", "f": true, "pmid": "40454416", "doi": "10.5339/qmj.2025.26"}, {"y": "2024", "t": "Odoribacter splanchnicus bacteremia secondary to acute appendicitis: a case report with review of literature", "j": "J Surg Case Rep", "a": "Sasi S, Nair AP, Doiphode S et al", "f": true, "pmid": "38800504", "doi": "10.1093/jscr/rjae328"}, {"y": "2024", "t": "Hepatic micro-abscesses as an unusual initial presentation of systemic lupus erythematosus: A case report", "j": "Clin Case Rep", "a": "Sasi S, Eltahir M, Ibrahim E et al", "f": true, "pmid": "38681037", "doi": "10.1002/ccr3.8586"}, {"y": "2024", "t": "Unveiling rare and severe complications of respiratory viruses: A diverse case series of influenza A, influenza B, and Covid-19", "j": "Qatar Med J", "a": "Sasi S, Kolleri J, Ben Abid F et al", "f": true, "pmid": "38680400", "doi": "10.5339/qmj.2024.qitc.16"}, {"y": "2023", "t": "Disseminated tuberculosis masquerading as Tolosa-Hunt syndrome in initial presentation: A case report with literature review", "j": "Radiol Case Rep", "a": "Sasi S, Nair AP, Kolleri J et al", "f": true, "pmid": "36712191", "doi": "10.1016/j.radcr.2023.01.024"}, {"y": "2023", "t": "Endogenous endophthalmitis due to Serratia marcescens secondary to late-onset empyema Post-Cardiac surgery in an End-Stage renal disease patient on peritoneal dialysis", "j": "Clin Case Rep", "a": "Sasi S, Faraj H, Barazi R et al", "f": true, "pmid": "36852121", "doi": "10.1002/ccr3.6997"}, {"y": "2023", "t": "Factors associated with immediate postoperative pulmonary complications after Appendectomies under general anesthesia: A retrospective analysis", "j": "Qatar Med J", "a": "Kumar N, Ayasa MA, Krishnadas CP et al", "f": false, "pmid": "38089669", "doi": "10.5339/qmj.2023.20"}, {"y": "2022", "t": "Intrauterine infection and postpartum bacteremia due to Streptococcus gallolyticus subsp gallolyticus: An emerging concern", "j": "IDCases", "a": "Sasi S, Abid FB, Wilson GJ et al", "f": true, "pmid": "35815109", "doi": "10.1016/j.idcr.2022.e01562"}, {"y": "2022", "t": "Clinical and Epidemiological Characteristics of Stenotrophomonas maltophilia Associated Lower Respiratory Tract Infections in Qatar: A Retrospective Study", "j": "Cureus", "a": "Nair AP, Sasi S, Al Maslamani M et al", "f": false, "pmid": "35449666", "doi": "10.7759/cureus.23263"}, {"y": "2022", "t": "Myasthenia Gravis and Myeloproliferative Neoplasms - Mere Association or Paraneoplastic Neurologic Syndrome: A Mini-Review", "j": "Acta Biomed", "a": "Sasi S, Mohamed M, Chitrambika P et al", "f": true, "pmid": "35075066", "doi": "10.23750/abm.v92i6.12180"}, {"y": "2021", "t": "Time for change in practice of in-patient oxygen therapy: a period-limited, multidimensional approach to improve oxygen prescription compliance: quality improvement project at Hamad General Hospital, Qatar", "j": "BMJ Open Qual", "a": "Rose S, Sardar S, Sasi S et al", "f": false, "pmid": "34815252", "doi": "10.1136/bmjoq-2021-001574"}, {"y": "2021", "t": "Increased Fracture Risk After Bariatric Surgery: a Case-Controlled Study with a Long-Term Follow-Up", "j": "Obes Surg", "a": "Alsaed OS, Al-Allaf AW, Elgenaied I et al", "f": false, "pmid": "34462846", "doi": "10.1007/s11695-021-05655-9"}, {"y": "2021", "t": "Isolated facial diplegia: A rare presentation of Guillain-Barre syndrome", "j": "Clin Case Rep", "a": "Sardar S, Sasi S, Menik Arachchige S et al", "f": false, "pmid": "34322247", "doi": "10.1002/ccr3.4473"}, {"y": "2021", "t": "Case Report: Prolonged Viral Shedding in Six COVID-19 Patients", "j": "Am J Trop Med Hyg", "a": "Alsaud AE, Nair AP, Matarneh AS et al", "f": false, "pmid": "33626020", "doi": "10.4269/ajtmh.20-0933"}, {"y": "2021", "t": "Association of polycythemia vera with positive JAK2V617F mutation and myasthenia gravis: A report of two cases", "j": "Clin Case Rep", "a": "Sasi S, Yassin MA, Kamran S et al", "f": true, "pmid": "33489209", "doi": "10.1002/ccr3.3574"}, {"y": "2020", "t": "Epidemiological characteristics of de novo hepatitis B infection in liver transplant recipients-An experience from a tertiary care centre in Qatar", "j": "Transpl Infect Dis", "a": "Nair AP, Sasi S, Al-Maslamani MS et al", "f": false, "pmid": "32790961", "doi": "10.1111/tid.13444"}, {"y": "2020", "t": "Clinical Outcome of Eosinophilia in Patients with COVID-19: A Controlled Study", "j": "Acta Biomed", "a": "Nair AP, Soliman A, Al Masalamani MA et al", "f": false, "pmid": "33525219", "doi": "10.23750/abm.v91i4.10564"}, {"y": "2020", "t": "Prevalence, clinical manifestations, and biochemical data of type 2 diabetes mellitus versus nondiabetic symptomatic patients with COVID-19: A comparative study", "j": "Acta Biomed", "a": "Soliman AT, Prabhakaran Nair A, Al Masalamani MS et al", "f": false, "pmid": "32921708", "doi": "10.23750/abm.v91i3.10214"}, {"y": "2020", "t": "A Case of COVID-19 in a Patient with Asymptomatic Hemoglobin D Thalassemia and Glucose-6-Phosphate Dehydrogenase Deficiency", "j": "Am J Case Rep", "a": "Sasi S, Yassin MA, Nair AP et al", "f": true, "pmid": "32697769", "doi": "10.12659/AJCR.925788"}, {"y": "2020", "t": "A Rare Case of Acquired Hemolytic Anemia and Pancytopenia Secondary to Pernicious Anemia", "j": "Case Rep Oncol", "a": "Sasi S, Yassin MA", "f": true, "pmid": "32774276", "doi": "10.1159/000507981"}, {"y": "2020", "t": "A Case of Acquired von Willebrand Disease Secondary to Myeloproliferative Neoplasm", "j": "Case Rep Oncol", "a": "Sasi S, Yassin MA, Fadul AM", "f": true, "pmid": "32774267", "doi": "10.1159/000507883"}, {"y": "2019", "t": "Neurogenic Pulmonary Edema Following a Seizure: A Case Report and Literature Review", "j": "Case Rep Neurol Med", "a": "Suhail Najim M, Ali Mohammed Hammamy R, Sasi S", "f": false, "pmid": "31687236", "doi": "10.1155/2019/6867042"}];
+const PUBS=[{"c": "Original research", "y": "2026", "t": "Longitudinal Plasma Proteome of Pfizer/BNT162b2 Pre- and Postbooster Vaccinated Healthy Individuals Reveals Distinct Protein Profiles upon SARS-CoV-2 Spike Protein Stimulation", "j": "J Proteome Res", "a": "Raheed T, et al.", "f": false, "doi": "10.1021/acs.jproteome.5c00962", "pmid": "41631862", "ix": true}, {"c": "Review", "y": "2026", "t": "Adjunctive infliximab for paradoxical reactions and immune reconstitution inflammatory syndrome in central nervous system tuberculosis: a scoping review", "j": "Expert Rev Anti Infect Ther", "a": "Sasi S, Koleri J, Ittaman A, et al.", "f": true, "doi": "10.1080/14787210.2026.2758349", "pmid": "42961299", "ix": true}, {"c": "Review", "y": "2026", "t": "Emerging insights into Panton-Valentine leukocidin-producing methicillin-resistant Staphylococcus aureus in Gulf Cooperation Council countries: A scoping review", "j": "Qatar Med J", "a": "Sasi S, Omrani AS, Paul T, et al.", "f": true, "doi": "10.5339/qmj.2026.63", "pmid": "42799093", "ix": true}, {"c": "Case report", "y": "2026", "t": "Invasive Melioidosis as a Presenting Feature of Fever in a Returning Traveler: A Rare Case Report From Qatar and Review of the Literature", "j": "Clin Med Insights Case Rep", "a": "Al-Dubai H, Mohamed S, Sasi S, et al.", "f": false, "doi": "10.1177/11795476261501209", "pmid": "43105101", "ix": true}, {"c": "Case report", "y": "2026", "t": "Primary cerebral pheohyphomycosis in an immunocompetent adult: A case report and review of the literature", "j": "IDCases", "a": "Hamad H, Khattab MA, Salah HE, et al.", "f": false, "doi": "10.1016/j.idcr.2026.e02808", "pmid": "42965136", "ix": true}, {"c": "Case report", "y": "2026", "t": "A rare case of concurrent longitudinally extensive myelitis and retinal vein occlusion", "j": "IDCases", "a": "Koleri J, et al.", "f": false, "doi": "10.1016/j.idcr.2026.e02501", "pmid": "41641345", "ix": true}, {"c": "Original research", "y": "2025", "t": "Significance, clinical spectrum, and microbiological evaluation of Actinomyces blood stream infections", "j": "IJID Regions", "a": "Ali M, Razok A, Sasi S, et al.", "f": false, "doi": "10.1016/j.ijregi.2025.100769", "pmid": "41143071", "ix": true}, {"c": "Original research", "y": "2025", "t": "Epidemiological, clinical, and microbiological characteristics of listeriosis in Qatar: A retrospective study", "j": "Qatar Med J", "a": "Sasi S, Goravey W, Balushi SA, et al.", "f": true, "doi": "10.5339/qmj.2025.87", "pmid": "40978187", "ix": true}, {"c": "Original research", "y": "2025", "t": "Emerging Insights into Corynebacterium Kroppenstedtii Complex Associated Breast Abscesses: A Retrospective Study", "j": "Infect Drug Resist", "a": "Sasi S, Hamed MMM, Abdel Hadi HEA, et al.", "f": true, "doi": "10.2147/IDR.S501554", "pmid": "40376031", "ix": true}, {"c": "Original research", "y": "2025", "t": "Risk of Serious Infections in Patients Treated With Biologic or Targeted-synthetic Disease Modifying Antirheumatic Drugs in Qatar", "j": "Immun Inflamm Dis", "a": "Sasi S, Hadi HA, Chaponda M, et al.", "f": true, "doi": "10.1002/iid3.70195", "pmid": "40230031", "ix": true}, {"c": "Original research", "y": "2025", "t": "Recurrent Vulvovaginal Candidiasis Caused by Fluconazole-Resistant Candida albicans: A Retrospective Study", "j": "Cureus", "a": "Sasi S, Abdelmajid A, Salah H, et al.", "f": true, "doi": "10.7759/cureus.78906", "pmid": "40091959", "ix": true}, {"c": "Case series", "y": "2025", "t": "Navigating diagnostic quandaries: A case series of diagnostic dilemmas in central nervous system (CNS) infections resolved by molecular sequencing", "j": "Medicine Reports", "a": "Sasi S, Ben Abid F, Ali M, et al.", "f": true, "doi": "10.1016/j.hmedic.2025.100202", "pmid": "", "ix": false}, {"c": "Case report", "y": "2025", "t": "Challenging case of bacterial meningitis due to Moraxella osloensis diagnosed by 16s rRNA sequencing", "j": "Qatar Med J", "a": "Sasi S, Hamed M, Eltayeb F, et al.", "f": true, "doi": "10.5339/qmj.2025.122", "pmid": "41953247", "ix": true}, {"c": "Case report", "y": "2025", "t": "Complicated septic arthritis of the sternoclavicular joint due to Bacteroides fragilis in a healthy middle-aged woman; A case report and literature review", "j": "IDCases", "a": "Alzibdeh AH, et al.", "f": false, "doi": "10.1016/j.idcr.2025.e02388", "pmid": "41127464", "ix": true}, {"c": "Case report", "y": "2025", "t": "Central line-associated Cyberlindnera fabianii fungemia: A case report and review of diagnostic and therapeutic challenges", "j": "Qatar Med J", "a": "Sasi S, Ali GA, Salah H, et al.", "f": true, "doi": "10.5339/qmj.2025.90", "pmid": "40969724", "ix": true}, {"c": "Case report", "y": "2025", "t": "Candida glabrata chorioamnionitis following IVF pregnancy", "j": "IDCases", "a": "Koleri J, et al.", "f": false, "doi": "10.1016/j.idcr.2025.e02325", "pmid": "40735449", "ix": true}, {"c": "Case report", "y": "2025", "t": "Cardiac tamponade due to influenza B infection in a young immunocompetent female: A case report and review of literature", "j": "Qatar Med J", "a": "Sasi S, et al.", "f": true, "doi": "10.5339/qmj.2025.26", "pmid": "40454416", "ix": true}, {"c": "Case series", "y": "2024", "t": "Unveiling rare and severe complications of respiratory viruses: A diverse case series of influenza A, influenza B, and Covid-19", "j": "Qatar Med J", "a": "Sasi S, Kolleri J, Ben Abid F, et al.", "f": true, "doi": "10.5339/qmj.2024.qitc.16", "pmid": "38680400", "ix": true}, {"c": "Case report", "y": "2024", "t": "Odoribacter splanchnicus bacteremia secondary to acute appendicitis: a case report with review of literature", "j": "J Surg Case Rep", "a": "Sasi S, Nair AP, Doiphode S, et al.", "f": true, "doi": "10.1093/jscr/rjae328", "pmid": "38800504", "ix": true}, {"c": "Case report", "y": "2024", "t": "Hepatic micro-abscesses as an unusual initial presentation of systemic lupus erythematosus: A case report", "j": "Clin Case Rep", "a": "Sasi S, Eltahir M, Ibrahim E, et al.", "f": true, "doi": "10.1002/ccr3.8586", "pmid": "38681037", "ix": true}, {"c": "Case report", "y": "2024", "t": "Endogenous Purulent Pericarditis Due to Klebsiella aerogenes in a Patient with Traumatic Chest Injury: A Case Report", "j": "Cureus", "a": "Kim G, et al.", "f": false, "doi": "10.7759/cureus.52378", "pmid": "38361706", "ix": true}, {"c": "Original research", "y": "2023", "t": "Factors associated with immediate postoperative pulmonary complications after Appendectomies under general anesthesia: A retrospective analysis", "j": "Qatar Med J", "a": "Kumar N, et al.", "f": false, "doi": "10.5339/qmj.2023.20", "pmid": "38089669", "ix": true}, {"c": "Case report", "y": "2023", "t": "Endogenous endophthalmitis due to Serratia marcescens secondary to late-onset empyema post-cardiac surgery in an End-Stage renal disease patient on peritoneal dialysis", "j": "Clin Case Rep", "a": "Sasi S, Faraj H, Barazi R, et al.", "f": true, "doi": "10.1002/ccr3.6997", "pmid": "36852121", "ix": true}, {"c": "Case report", "y": "2023", "t": "Disseminated tuberculosis masquerading as Tolosa-Hunt syndrome in initial presentation: A case report with literature review", "j": "Radiol Case Rep", "a": "Sasi S, Nair AP, Kolleri J, et al.", "f": true, "doi": "10.1016/j.radcr.2023.01.024", "pmid": "36712191", "ix": true}, {"c": "Original research", "y": "2022", "t": "Clinical and Epidemiological Characteristics of Stenotrophomonas maltophilia Associated Lower Respiratory Tract Infections in Qatar: A Retrospective Study", "j": "Cureus", "a": "Nair AP, Sasi S, et al.", "f": false, "doi": "10.7759/cureus.23263", "pmid": "35449666", "ix": true}, {"c": "Review", "y": "2022", "t": "Myasthenia Gravis and Myeloproliferative Neoplasms - Mere Association or Paraneoplastic Neurologic Syndrome: A Mini-Review", "j": "Acta Biomed", "a": "Sasi S, Mohamed M, Chitrambika P, Yassin M", "f": true, "doi": "10.23750/abm.v92i6.12180", "pmid": "35075066", "ix": true}, {"c": "Case series", "y": "2022", "t": "Intrauterine infection and postpartum bacteremia due to Streptococcus gallolyticus subsp gallolyticus: An emerging concern", "j": "IDCases", "a": "Sasi S, Abid FB, Wilson GJ, et al.", "f": true, "doi": "10.1016/j.idcr.2022.e01562", "pmid": "35815109", "ix": true}, {"c": "Original research", "y": "2021", "t": "Increased Fracture Risk After Bariatric Surgery: a Case-Controlled Study with a Long-Term Follow-Up", "j": "Obes Surg", "a": "Alsaed OS, et al.", "f": false, "doi": "10.1007/s11695-021-05655-9", "pmid": "34462846", "ix": true}, {"c": "Quality improvement", "y": "2021", "t": "Time for change in practice of in-patient oxygen therapy: a period-limited, multidimensional approach to improve oxygen prescription compliance", "j": "BMJ Open Qual", "a": "Rose S, Sardar S, Sasi S, et al.", "f": false, "doi": "10.1136/bmjoq-2021-001574", "pmid": "34815252", "ix": true}, {"c": "Case series", "y": "2021", "t": "Case Report: Prolonged Viral Shedding in Six COVID-19 Patients", "j": "Am J Trop Med Hyg", "a": "Alsaud AE, Nair AP, Matarneh AS, Sasi S, et al.", "f": false, "doi": "10.4269/ajtmh.20-0933", "pmid": "33626020", "ix": true}, {"c": "Case report", "y": "2021", "t": "The Course of COVID-19 in a Patient with Aplastic Anemia and Paroxysmal Nocturnal Hemoglobinuria Clone: A Case Report and Literature Review", "j": "Dubai Med J", "a": "Sasi S, Yassin MA, Nair AP, et al.", "f": true, "doi": "10.1159/000517737", "pmid": "", "ix": false}, {"c": "Case report", "y": "2021", "t": "Thyrotoxicosis Presenting With Acute Cholecystitis: A Case Report and Literature Review", "j": "Cureus", "a": "Elhaj MF, et al.", "f": false, "doi": "10.7759/cureus.20840", "pmid": "35141089", "ix": true}, {"c": "Case report", "y": "2021", "t": "Isolated facial diplegia: A rare presentation of Guillain-Barre syndrome", "j": "Clin Case Rep", "a": "Sardar S, Sasi S, et al.", "f": false, "doi": "10.1002/ccr3.4473", "pmid": "34322247", "ix": true}, {"c": "Original research", "y": "2020", "t": "Epidemiological characteristics of de novo hepatitis B infection in liver transplant recipients-An experience from a tertiary care centre in Qatar", "j": "Transpl Infect Dis", "a": "Nair AP, Sasi S, et al.", "f": false, "doi": "10.1111/tid.13444", "pmid": "32790961", "ix": true}, {"c": "Original research", "y": "2020", "t": "Clinical Outcome of Eosinophilia in Patients with COVID-19: A Controlled Study", "j": "Acta Biomed", "a": "Nair AP, Soliman A, et al.", "f": false, "doi": "10.23750/abm.v91i4.10564", "pmid": "33525219", "ix": true}, {"c": "Original research", "y": "2020", "t": "Prevalence, clinical manifestations, and biochemical data of type 2 diabetes mellitus versus nondiabetic symptomatic patients with COVID-19: A comparative study", "j": "Acta Biomed", "a": "Soliman AT, et al.", "f": false, "doi": "10.23750/abm.v91i3.10214", "pmid": "32921708", "ix": true}, {"c": "Original research", "y": "2020", "t": "Prevalence, Clinical Manifestations, and Biochemical Data of Hypertensive versus Normotensive Symptomatic Patients with COVID-19: A Comparative Study", "j": "Acta Biomed", "a": "De Sanctis V, et al.", "f": false, "doi": "10.23750/abm.v91i4.10540", "pmid": "33525211", "ix": true}, {"c": "Case report", "y": "2020", "t": "Association of polycythemia vera with positive JAK2V617F mutation and myasthenia gravis: A report of two cases", "j": "Clin Case Rep", "a": "Sasi S, Yassin MA, Kamran S, Mnatsakanyan V", "f": true, "doi": "10.1002/ccr3.3574", "pmid": "33489209", "ix": true}, {"c": "Case report", "y": "2020", "t": "Primary Hypoparathyroidism Mimicking Ankylosing Spondylitis in a Young Man with Fahr's Syndrome: A Case Report", "j": "Cureus", "a": "Sasi S, Rahil A, Vattoth S, et al.", "f": true, "doi": "10.7759/cureus.10426", "pmid": "32944487", "ix": true}, {"c": "Case report", "y": "2020", "t": "A Case of COVID-19 in a Patient with Asymptomatic Hemoglobin D Thalassemia and Glucose-6-Phosphate Dehydrogenase Deficiency", "j": "Am J Case Rep", "a": "Sasi S, Yassin MA, Nair AP, Al Maslamani MS", "f": true, "doi": "10.12659/AJCR.925788", "pmid": "32697769", "ix": true}, {"c": "Case report", "y": "2020", "t": "Tuberculosis in an Allogeneic Transplant Kidney: A Rare Case Report and Review of Literature", "j": "Cureus", "a": "Sasi S, Varghese MK, Nair AP, et al.", "f": true, "doi": "10.7759/cureus.11661", "pmid": "33391900", "ix": true}, {"c": "Case report", "y": "2020", "t": "A Case of Acquired von Willebrand Disease Secondary to Myeloproliferative Neoplasm", "j": "Case Rep Oncol", "a": "Sasi S, Yassin MA, Fadul AM", "f": true, "doi": "10.1159/000507883", "pmid": "32774267", "ix": true}, {"c": "Case report", "y": "2020", "t": "A Rare Case of Acquired Hemolytic Anemia and Pancytopenia Secondary to Pernicious Anemia", "j": "Case Rep Oncol", "a": "Sasi S, Yassin MA", "f": true, "doi": "10.1159/000507981", "pmid": "32774276", "ix": true}, {"c": "Case report", "y": "2020", "t": "Drug Reaction with Eosinophilia and Systemic Symptoms Secondary to Naproxen: A Case Report and Literature Review", "j": "Case Rep Acute Med", "a": "Sasi S, Altarawneh H, Petkar M, Nair AP", "f": true, "doi": "", "pmid": "", "url": "https://www.researchgate.net/publication/343896301", "ix": false}, {"c": "Case report", "y": "2020", "t": "Artery of Percheron Infarct: A Rare Presentation of Acute Ischemic Stroke in a High-Risk Antiphospholipid Syndrome Patient", "j": "Case Rep Acute Med", "a": "Sasi S, Ahmed A, Yousuf W, Vattoth S", "f": true, "doi": "10.1159/000509569", "pmid": "", "ix": false}, {"c": "Case report", "y": "2020", "t": "Disseminated Geotrichosis in Prolonged Neutropenia", "j": "J Clin Case Rep", "a": "Prabhakaran Nair A, Sasi S, et al.", "f": false, "doi": "", "pmid": "", "url": "https://scholar.google.com/scholar?q=%22Disseminated+Geotrichosis+in+Prolonged+Neutropenia%22", "ix": false}, {"c": "Case report", "y": "2019", "t": "Neurogenic Pulmonary Edema Following a Seizure: A Case Report and Literature Review", "j": "Case Rep Neurol Med", "a": "Suhail Najim M, Ali Mohammed Hammamy R, Sasi S", "f": false, "doi": "10.1155/2019/6867042", "pmid": "31687236", "ix": true}];
 </script>
 <script>
 {
@@ -338,6 +459,8 @@ const SOCIAL=[
   {n:"LinkedIn",h:"https://www.linkedin.com/in/dr-sreethish-sasi-73988b130/",i:"M20.4 2H3.6A1.6 1.6 0 0 0 2 3.6v16.8A1.6 1.6 0 0 0 3.6 22h16.8a1.6 1.6 0 0 0 1.6-1.6V3.6A1.6 1.6 0 0 0 20.4 2zM8 19H5V9.5h3V19zM6.5 8.2a1.7 1.7 0 1 1 0-3.5 1.7 1.7 0 0 1 0 3.5zM19 19h-3v-4.6c0-1.1 0-2.5-1.5-2.5S12.7 13 12.7 14.3V19h-3V9.5h2.9v1.3a3.1 3.1 0 0 1 2.8-1.6c3 0 3.6 2 3.6 4.6V19z"},
   {n:"Threads",h:"https://www.threads.net/@sreethishmd_iddoc",i:"M16.7 11.3l-.3-.1c-.2-3-1.8-4.7-4.6-4.7-1.7 0-3.1.7-3.9 2l1.5 1c.6-.9 1.6-1.1 2.4-1.1 1 0 1.7.3 2.1.9.3.4.5 1 .6 1.7-.8-.1-1.7-.2-2.6-.1-2.6.1-4.3 1.7-4.2 3.8.1 1.1.6 2 1.5 2.6.8.5 1.8.8 2.8.7 1.4-.1 2.5-.6 3.2-1.6.6-.7.9-1.7 1-2.9.7.4 1.2 1 1.4 1.6.5 1.1.5 2.9-1 4.4-1.3 1.3-2.9 1.9-5.3 1.9-2.6 0-4.6-.9-5.9-2.5-1.2-1.6-1.9-3.8-1.9-6.6s.6-5 1.9-6.6C6.7 3.9 8.7 3 11.3 3c2.7 0 4.7.9 6 2.5.7.8 1.1 1.8 1.4 3l1.8-.5c-.4-1.4-1-2.7-1.8-3.7C17 2.3 14.5 1.2 11.3 1.2 8.1 1.2 5.6 2.3 4 4.4 2.5 6.3 1.8 8.8 1.7 12c0 3.2.8 5.7 2.3 7.6 1.6 2.1 4.1 3.2 7.3 3.2 2.9 0 4.9-.8 6.6-2.4 2.2-2.2 2.1-4.9 1.4-6.6-.5-1.1-1.4-2-2.6-2.5zm-4.8 4.5c-1.1.1-2.2-.4-2.3-1.4 0-.8.6-1.6 2.4-1.7h.6c.6 0 1.2.1 1.8.2-.2 2.5-1.4 2.9-2.5 2.9z"},
   {n:"Facebook",h:"https://www.facebook.com/profile.php?id=61582913776177",i:"M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.3v7A10 10 0 0 0 22 12z"},
+  {n:"ResearchGate",h:"https://www.researchgate.net/profile/Sreethish-Sasi",i:"M3 3h18v18H3V3zm4.2 4.5v9h1.7v-3.6h1.2l2 3.6h2l-2.3-3.9c1-.4 1.6-1.2 1.6-2.4 0-1.7-1.2-2.7-3.1-2.7H7.2zm1.7 1.4h1.2c.9 0 1.4.4 1.4 1.3s-.5 1.3-1.4 1.3H8.9V8.9zm8.6 1.1c-1.6 0-2.6 1.1-2.6 3.1s1 3.1 2.6 3.1c.8 0 1.4-.3 1.8-.8v.7h1.3v-3.2h-2.4v1.1h1.1c0 .8-.5 1.1-1.1 1.1-.8 0-1.3-.6-1.3-2s.5-2 1.3-2c.5 0 .9.3 1 .8l1.3-.3c-.2-1-1.1-1.6-2.3-1.6z"},
+  {n:"ORCID",h:"https://orcid.org/0000-0002-4098-0459",i:"M12 1.5a10.5 10.5 0 1 0 0 21 10.5 10.5 0 0 0 0-21zM8.3 17.3H6.6V9.4h1.7v7.9zM7.4 8.3a1.1 1.1 0 1 1 0-2.2 1.1 1.1 0 0 1 0 2.2zm10.3 5c0 2.3-1.6 4-4.3 4h-3V9.4h3c2.6 0 4.3 1.7 4.3 3.9zm-1.7 0c0-1.6-1-2.5-2.7-2.5h-1.2v5h1.2c1.7 0 2.7-.9 2.7-2.5z"},
   {n:"X",h:"https://x.com/sreethishsasi",i:"M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L1.8 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.5l11.2 14.5z"}
 ];
 const NOTES=[
@@ -435,26 +558,119 @@ function showNote(slug){
   document.title=n.t+" | Dr Sreethish Sasi";
 }
 
-// publications
-const pubQ=document.getElementById("pubQ"),pubFirst=document.getElementById("pubFirst");
+// publications: see research dashboard below
+
+// ---------- research data (from CV, Nov 2026) ----------
+const TYPES=[["Original research","#0d4f55"],["Review","#b3122e"],["Case series","#e6a92e"],["Case report","#5fa8a0"],["Quality improvement","#7a6cc4"]];
+const TCOL=Object.fromEntries(TYPES);
+const PROJECTS=[
+ ["Clinical, genomic and microbiological profile of invasive, drug-resistant candidaemia pathogens in Qatar","Principal investigator","HMC research grant"],
+ ["Pancreatic stone protein as a biomarker of sepsis in intensive care units","Principal investigator","HMC research grant"],
+ ["Genomic surveillance and characterisation of antimicrobial resistance and virulence of carbapenem-resistant Enterobacterales in Qatar","Co-principal investigator","Funded collaborative project"],
+ ["Clinical and epidemiological characteristics of suspected and laboratory-confirmed mpox cases, and diagnostic performance of clinical features at triage, Qatar, 2025–2026","Co-principal investigator","Unfunded"],
+ ["Knowledge, attitudes and practices of healthcare providers toward adult influenza, COVID-19 and RSV vaccination in Qatar","Co-principal investigator","Unfunded"],
+ ["Outcomes associated with point-of-care respiratory virus testing","Co-principal investigator","Unfunded"],
+ ["Real-world experience with long-acting cabotegravir/rilpivirine among adults with HIV-1 in Qatar: a retrospective cohort study","Co-principal investigator","Unfunded"]];
+const CONF=[
+ ["Feb 2026","3rd Qatar International Infectious Diseases Conference, Doha","Oral: AI and machine learning for the diagnosis, prediction and management of tuberculosis, a systematic review and network meta-analysis (best abstract award). Poster: PVL-producing MRSA in GCC countries, systematic review and meta-analysis"],
+ ["Apr 2025","ESCMID Global, Vienna","Posters: Corynebacterium kroppenstedtii breast abscesses; CNS infection dilemmas resolved by molecular sequencing; Moraxella osloensis meningitis diagnosed by 16S rRNA sequencing"],
+ ["Apr 2024","ESCMID Global, Barcelona","Posters: Serious infections on biologic DMARDs in Qatar; fibrosing mediastinitis with cardiac involvement due to Aspergillus"],
+ ["Apr 2024","Qatar Thoracic Conference","Poster: Rare and severe complications of influenza A, influenza B and COVID-19"],
+ ["Feb–Mar 2024","Qatar International Conference on Obstetrics & Gynecology","Poster: Fluconazole-resistant Candida albicans vulvovaginal candidiasis, case series"],
+ ["Feb 2024","2nd Qatar International Infectious Diseases Conference","Poster: Hepatic micro-abscesses as the first presentation of lupus, an infectious mimic"],
+ ["Feb 2023","Qatar International Infectious Diseases Conference","Oral case: Diffuse mediastinal fibrosis due to invasive aspergillosis"],
+ ["Mar 2022","Weill Cornell–Open Medical Institute Symposium in Infectious Diseases, Salzburg","Oral case: Fever and rash in prolonged neutropenia (best case presentation and academic excellence awards)"],
+ ["Apr 2022","32nd ECCMID","Poster: Streptococcus gallolyticus intrauterine infection and postpartum bacteraemia"],
+ ["Oct 2021","23rd John Goldman Conference on CML","Poster: Myasthenia gravis and myeloproliferative neoplasms, a mini-review"]];
+const EDITORIAL=[["Associate Editor","African Journal of AIDS Research (Taylor & Francis), since May 2026"],["Guest Editor","JoVE topical collection: advanced diagnostics and AI for culture-negative and device-related infections, since Sept 2026"],["Editorial review board","Therapeutic Advances in Infectious Disease (SAGE), since June 2026"],["ESCMID Local Champion for Qatar","April 2026 to April 2029"]];
+const REVIEW=[["Grant reviewer","ESCMID Research Grants, 2026"],["Journal reviewer","European Journal of Clinical Microbiology & Infectious Diseases; Frontiers journals including Frontiers in Immunology; BMJ Case Reports; Wiley journals; Cureus"],["Abstract reviewer","3rd Qatar International Infectious Diseases Conference, 2026"]];
+const AWARDS=[["Best abstract","3rd Qatar International Infectious Diseases Conference, 2026"],["Top 1,000 researchers in Qatar","AD Scientific Index, since 2024"],["Annual Research Award","Department of Internal Medicine, Hamad Medical Corporation, 2024"],["Best case presentation and academic excellence","Weill Cornell–OMI Symposium in Infectious Diseases, Salzburg, 2022"],["Best senior resident","Medical teams, HMC, 2019 (twice)"]];
+const IDS=[["ORCID","0000-0002-4098-0459","https://orcid.org/0000-0002-4098-0459"],["ResearchGate","Sreethish Sasi","https://www.researchgate.net/profile/Sreethish-Sasi"],["Scopus","Author ID 57217828870","https://www.scopus.com/authid/detail.uri?authorId=57217828870"],["Web of Science","ResearcherID AAJ-9749-2021","https://www.webofscience.com/wos/author/record/AAJ-9749-2021"],["PubMed","Author search","https://pubmed.ncbi.nlm.nih.gov/?term=Sasi+Sreethish%5BAuthor%5D"],["LinkedIn","Dr Sreethish Sasi","https://www.linkedin.com/in/dr-sreethish-sasi-73988b130/"]];
+const EDU=[["Coordinator of Educational Activities","Infectious Diseases department, Communicable Diseases Centre, since Jan 2025. Runs case discussions, research meetings and journal clubs for residents and fellows."],["Faculty, ID Fellows Board Review Course","Communicable Diseases Centre, since July 2025"],["Programme evaluation committee","Infectious diseases fellowship programme, CDC, since 2022"],["Scientific planning committee for quality education","CDC, since Nov 2026"],["Bedside teaching","Residents and fellows in infectious diseases, CDC and HMC, since 2024"],["Medical student teaching","Structured inpatient and outpatient ID teaching, 2017–2024; faculty for WCM-Q clinical examination course, 2024"]];
+const TALKS=[
+ ["27 Aug 2026","Diabetic foot infections","Speaker, Infectious Diseases Combined Activity, Qatar"],
+ ["24 Jan 2026","Immunosuppression and infection: navigating biologic and targeted therapies safely","Speaker, 7th Qatar International Pharmacy Conference"],
+ ["12 Dec 2025","Vaccination across the lifespan: from birth to healthy ageing","Speaker, CPD activity"],
+ ["21 Sep 2025","Immunosuppression and infection: biologic and targeted therapies","Internal Medicine Grand Rounds, Hamad Medical Corporation"],
+ ["July 2025 onward","Board review teaching","Faculty, Infectious Diseases Fellows Board Review Course, CDC"],
+ ["10 May 2025","Transforming ideas into a proposal","Instructor, clinical research workshop, Department of Internal Medicine, HMC"],
+ ["24 Mar 2025","World TB Day lecture (1 CPD hour)","Virtual lecture for healthcare professionals, CDC"],
+ ["25 Jan 2025","Early detection, reporting and referral of tuberculosis","Resource person, 8-hour workshop for primary health care centres and facilities"],
+ ["14 May 2024","Detection, treatment and referral of severe dengue","Training for primary health care physicians, Qatar"],
+ ["2 Apr 2024","Clinical examination training","Faculty, hospital visit course for WCM-Q medical students"],
+ ["2017–2024","15 to 20 presentations a year","Case presentations, journal clubs and research discussions during residency and fellowship"]];
+const QUESTIONS=[
+ {n:6,stem:"A 78-year-old woman in a care home has a routine urine culture growing more than 100,000 CFU/mL of <i>E. coli</i>. She has no fever, no urinary symptoms and no change in behaviour. What is the best next step?",o:["Nitrofurantoin for 5 days","Ciprofloxacin for 7 days","No antibiotic treatment","Repeat the culture and treat if it is still positive"],a:2,
+  e:"This is asymptomatic bacteriuria. It's common in older adults and in care-home residents, and treating it doesn't improve outcomes; it adds side effects, <i>C. difficile</i> and resistance. The 2019 IDSA guideline recommends screening and treatment only in specific groups, such as pregnancy and before urological procedures that breach the mucosa. Repeating the culture just finds the same bacteria again.",
+  r:["Nicolle LE, et al. Clinical practice guideline for the management of asymptomatic bacteriuria: 2019 update by the IDSA. Clin Infect Dis 2019;68:e83-e110.","https://doi.org/10.1093/cid/ciy1121"]},
+ {n:5,stem:"An adult admitted to a general ward with community-acquired pneumonia has been on an IV beta-lactam and is clinically stable by day 3. Based on the PTC trial, what is a reasonable plan?",o:["Stop antibiotics at day 3","Complete 8 days, all IV","Switch to oral and complete 14 days","Add a macrolide and continue for 10 days"],a:0,
+  e:"In the PTC randomised trial, adults on non-ICU wards who met stability criteria after 3 days of beta-lactam therapy were randomised to stop or continue to 8 days. Stopping at day 3 was non-inferior for cure at day 15. The trial didn't include ICU patients or immunocompromised people, so it shouldn't be applied to them.",
+  r:["Dinh A, et al. Discontinuing β-lactam treatment after 3 days for patients with community-acquired pneumonia in non-critical care wards (PTC). Lancet 2021;397:1195-1203.","https://doi.org/10.1016/S0140-6736(21)00313-5"]},
+ {n:4,stem:"The BALANCE trial showed 7 days of antibiotics was non-inferior to 14 days for hospitalised patients with bloodstream infection. Which group of patients was excluded from the trial?",o:["Patients in intensive care","Patients with <i>Staphylococcus aureus</i> bacteraemia","Patients with a urinary source","Patients over 65 years"],a:1,
+  e:"BALANCE enrolled 3,608 patients across 74 hospitals, and 55% were in ICU when enrolled; urinary sources were the most common. It excluded <i>S. aureus</i> bacteraemia, severe immunosuppression and infections known to need prolonged treatment, such as endocarditis. <i>S. aureus</i> bacteraemia still needs a longer course.",
+  r:["BALANCE Investigators. Antibiotic treatment for 7 versus 14 days in patients with bloodstream infections. N Engl J Med 2025;392:1065-78.","https://doi.org/10.1056/NEJMoa2404991"]},
+ {n:3,stem:"In HIV-negative adults with tuberculous meningitis, what did the landmark Vietnamese trial show about adjunctive dexamethasone?",o:["No effect on survival","Lower mortality at 9 months","Fewer severe neurological disabilities among survivors","Higher rates of hepatitis"],a:1,
+  e:"Thwaites and colleagues randomised 545 patients aged 15 and over. Dexamethasone reduced the risk of death at 9 months (relative risk about 0.69), but it didn't significantly reduce severe disability among survivors. Severe adverse events were actually fewer with dexamethasone. Adjunctive steroids remain standard for TB meningitis in HIV-negative adults.",
+  r:["Thwaites GE, et al. Dexamethasone for the treatment of tuberculous meningitis in adolescents and adults. N Engl J Med 2004;351:1741-51.","https://doi.org/10.1056/NEJMoa040573"]},
+ {n:2,stem:"A patient labelled “allergic to penicillin” because of a childhood rash needs surgical prophylaxis. Roughly how often do people with a penicillin allergy react to a cephalosporin?",o:["About 2%","About 10%","About 25%","About 50%"],a:0,
+  e:"The often-quoted 8 to 10% came from older studies, when early cephalosporins were contaminated with penicillin. The 2019 JAMA review puts cross-reactivity at about 2%. It also notes that fewer than 5% of people with the label have a clinically important allergy. Unnecessary avoidance pushes us toward broader drugs and worse outcomes.",
+  r:["Shenoy ES, Macy E, Rowe T, Blumenthal KG. Evaluation and management of penicillin allergy: a review. JAMA 2019;321:188-99.","https://doi.org/10.1001/jama.2018.19283"]},
+ {n:1,stem:"According to the 2021 Surviving Sepsis Campaign guidelines, which statement about qSOFA is correct?",o:["qSOFA is recommended as the single screening tool for sepsis","qSOFA should not be used alone as a screening tool, compared with SIRS, NEWS or MEWS","qSOFA has replaced lactate measurement","qSOFA should only be used in children"],a:1,
+  e:"The 2021 guidelines recommend against using qSOFA on its own to screen for sepsis or septic shock, compared with SIRS, NEWS or MEWS. qSOFA is specific for poor outcomes but not sensitive enough to rule sepsis out early.",
+  r:["Evans L, et al. Surviving Sepsis Campaign: international guidelines for management of sepsis and septic shock 2021. Intensive Care Med 2021;47:1181-247.","https://doi.org/10.1007/s00134-021-06506-y"]}
+];
+
+// ---------- research dashboard ----------
+const pubIx=document.getElementById("pubIx"),pubType=document.getElementById("pubType"),pubQ=document.getElementById("pubQ"),pubFirst=document.getElementById("pubFirst");
+pubType.innerHTML=`<option value="all">All types</option>`+TYPES.map(([t])=>`<option>${t}</option>`).join("");
+const nIx=PUBS.filter(p=>p.ix).length,nF=PUBS.filter(p=>p.f).length,nRev=PUBS.filter(p=>p.c==="Review"||p.c==="Original research").length;
+document.getElementById("kpis").innerHTML=[[PUBS.length,"peer-reviewed publications"],[nIx,"indexed on PubMed"],[PUBS.length-nIx,"not indexed in PubMed"],[nF,"as first author"],[nRev,"original research and reviews"],[PROJECTS.length,"active projects"],[2,"funded studies as PI"],[CONF.length,"conference presentations"]].map(([b,t])=>`<div class="kpi"><b>${b}</b><span>${t}</span></div>`).join("");
+document.getElementById("pubLegend").innerHTML=TYPES.map(([t,c])=>`<span style="--c:${c}">${t}</span>`).join("");
+{const yrs=[...new Set(PUBS.map(p=>p.y))].sort().reverse(),max=Math.max(...yrs.map(y=>PUBS.filter(p=>p.y===y).length));
+ document.getElementById("yrBars").innerHTML=yrs.map(y=>{const ps=PUBS.filter(p=>p.y===y);return `<div class="yb"><span>${y}</span><div class="track" style="width:${ps.length/max*100}%" title="${ps.length} papers">${TYPES.map(([t,c])=>{const k=ps.filter(p=>p.c===t).length;return k?`<i style="width:${k/ps.length*100}%;background:${c}" title="${t}: ${k}"></i>`:""}).join("")}</div><span class="n">${ps.length}</span></div>`}).join("");}
+document.getElementById("projRows").innerHTML=PROJECTS.map(([t,r,f])=>`<tr><td>${esc(t)}</td><td>${r.startsWith("Principal")?'<span class="pill pi">PI</span>':'<span class="pill ix">Co-PI</span>'}</td><td>${esc(f)}</td><td>Ongoing</td></tr>`).join("");
+document.getElementById("confList").innerHTML=CONF.map(([w,e,d])=>`<li><span class="when">${esc(w)}</span><b>${esc(e)}</b><span class="mute">${esc(d)}</span></li>`).join("");
+const roleList=(id,a)=>document.getElementById(id).innerHTML=a.map(([b,t])=>`<li><b>${esc(b)}</b><span class="mute">${esc(t)}</span></li>`).join("");
+roleList("edList",EDITORIAL);roleList("revList",REVIEW);roleList("awList",AWARDS);roleList("eduRoles",EDU);
+document.getElementById("idLinks").innerHTML=IDS.map(([n,s,h])=>`<a href="${h}" rel="noopener me"><b>${n}</b><small>${esc(s)}</small></a>`).join("");
+document.getElementById("talkList").innerHTML=TALKS.map(([w,t,d])=>`<li><span class="when">${esc(w)}</span><b>${esc(t)}</b><span class="mute">${esc(d)}</span></li>`).join("");
 function drawPubs(){
-  const q=pubQ.value.trim().toLowerCase(),fo=pubFirst.getAttribute("aria-pressed")==="true";
-  const list=PUBS.filter(p=>(!fo||p.f)&&(!q||(p.t+" "+p.j+" "+p.a).toLowerCase().includes(q)));
-  document.getElementById("pubCount").textContent=`Showing ${list.length} of ${PUBS.length} papers`;
+  const q=pubQ.value.trim().toLowerCase(),fo=pubFirst.getAttribute("aria-pressed")==="true",ty=pubType.value,ix=pubIx.value;
+  const list=PUBS.filter(p=>(!fo||p.f)&&(ty==="all"||p.c===ty)&&(ix==="all"||(ix==="ix")===p.ix)&&(!q||(p.t+" "+p.j+" "+p.a).toLowerCase().includes(q)));
+  document.getElementById("pubCount").textContent=`Showing ${list.length} of ${PUBS.length} publications`;
   let out="",yr="";
   for(const p of list){
-    if(p.y!==yr){yr=p.y;out+=`<h2 class="yr">${esc(yr)}</h2>`}
-    out+=`<div class="pub"><div><div class="t">${esc(p.t)}${p.f?'<span class="fa">First author</span>':""}</div><div class="s">${esc(p.a)}. <i>${esc(p.j)}</i>, ${esc(p.y)}.</div></div><div class="l">${p.doi?`<a href="https://doi.org/${encodeURI(p.doi)}" rel="noopener">DOI</a>`:""}<a href="https://pubmed.ncbi.nlm.nih.gov/${esc(p.pmid)}/" rel="noopener">PubMed</a></div></div>`;
+    if(p.y!==yr){yr=p.y;out+=`<h3 class="yr">${esc(yr)}</h3>`}
+    const links=[p.doi?`<a href="https://doi.org/${encodeURI(p.doi)}" rel="noopener">DOI</a>`:"",p.pmid?`<a href="https://pubmed.ncbi.nlm.nih.gov/${esc(p.pmid)}/" rel="noopener">PubMed</a>`:"",(!p.doi&&p.url)?`<a href="${p.url}" rel="noopener">Article</a>`:""].join("");
+    out+=`<div class="pub"><div><div class="t">${esc(p.t)}</div><div class="s">${esc(p.a)} <i>${esc(p.j)}</i>, ${esc(p.y)}.</div><div class="tags"><span class="pill" style="color:${TCOL[p.c]}">${esc(p.c)}</span>${p.ix?'<span class="pill ix">PubMed</span>':'<span class="pill nx">Not in PubMed</span>'}${p.f?'<span class="pill pi">First author</span>':""}</div></div><div class="l">${links}</div></div>`;
   }
-  document.getElementById("pubList").innerHTML=out||`<p class="mute">No papers match that search.</p>`;
+  document.getElementById("pubList").innerHTML=out||`<p class="mute">No papers match these filters.</p>`;
 }
-pubQ.addEventListener("input",drawPubs);
+[pubQ,pubType,pubIx].forEach(el=>el.addEventListener("input",drawPubs));
 pubFirst.addEventListener("click",()=>{pubFirst.setAttribute("aria-pressed",pubFirst.getAttribute("aria-pressed")!=="true");drawPubs()});
 drawPubs();
+document.querySelectorAll("[data-jump]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();document.getElementById(a.dataset.jump).scrollIntoView({behavior:"smooth"})}));
+
+// ---------- daily question ----------
+let curQ=QUESTIONS[0];
+const stripTags=h=>h.replace(/<[^>]+>/g,"");
+document.getElementById("homeQ").textContent=stripTags(curQ.stem);
+function drawQ(){
+  const q=curQ,box=document.getElementById("quiz");
+  box.innerHTML=`<div class="qmeta"><span class="pill pi">Question ${q.n}</span>${q===QUESTIONS[0]?"<span>Today's question</span>":""}</div><p class="stem">${q.stem}</p><div class="opts">${q.o.map((o,i)=>`<button class="opt" data-i="${i}"><b>${"ABCD"[i]}</b><span>${o}</span></button>`).join("")}</div><div id="qExp"></div>`;
+  box.querySelectorAll(".opt").forEach(b=>b.addEventListener("click",()=>{
+    const i=+b.dataset.i;box.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(+x.dataset.i===q.a)x.classList.add("right")});
+    if(i!==q.a)b.classList.add("wrong");
+    document.getElementById("qExp").innerHTML=`<div class="expl"><p><b>${i===q.a?"Correct.":"Not quite."}</b> The answer is ${"ABCD"[q.a]}.</p><p>${q.e}</p><p class="small" style="margin:0">Source: ${esc(q.r[0])} <a href="${q.r[1]}" rel="noopener">${esc(q.r[1].replace(/^https:\/\//,""))}</a></p></div>`;
+  }));
+  document.getElementById("qList").innerHTML=QUESTIONS.map((x,k)=>`<button data-k="${k}" aria-current="${x===q}"><span>${esc(stripTags(x.stem).slice(0,88))}…</span><span class="mute">Q${x.n}</span></button>`).join("");
+  document.querySelectorAll("#qList button").forEach(b=>b.addEventListener("click",()=>{curQ=QUESTIONS[+b.dataset.k];drawQ();document.getElementById("quiz").scrollIntoView({behavior:"smooth",block:"start"})}));
+}
+drawQ();
 
 // router
 const views=[...document.querySelectorAll("[data-view]")];
-const titles={home:"Dr Sreethish Sasi, MD",evidence:"Evidence notes | Dr Sreethish Sasi",research:"Research | Dr Sreethish Sasi",about:"About | Dr Sreethish Sasi",contact:"Contact | Dr Sreethish Sasi",legal:"Disclaimer and privacy | Dr Sreethish Sasi"};
+const titles={teaching:"Teaching | Dr Sreethish Sasi",question:"Daily question | Dr Sreethish Sasi",home:"Dr Sreethish Sasi, MD",evidence:"Evidence notes | Dr Sreethish Sasi",research:"Research | Dr Sreethish Sasi",about:"About | Dr Sreethish Sasi",contact:"Contact | Dr Sreethish Sasi",legal:"Disclaimer and privacy | Dr Sreethish Sasi"};
 function route(){
   let h=(location.hash||"#home").slice(1),v=h;
   if(h.startsWith("note-")){v="note";showNote(h.slice(5))}
