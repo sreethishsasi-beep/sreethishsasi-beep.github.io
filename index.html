@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dr Sreethish Sasi, MD</title>
+<meta name="claude:search" content="A personal website for an infectious diseases and internal medicine physician. Visitors read plain-language evidence notes on infections and antibiotics, browse a searchable list of published research, and send a message through a contact form. It looks like a clean medical journal with a drawn culture plate as its hero picture.">
+<meta name="description" content="Dr Sreethish Sasi, infectious diseases and internal medicine physician in Doha, Qatar. Evidence notes on infections, antibiotics and resistance, research and publications, and a way to get in touch.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, clinical, warm; a physician explaining evidence to a friend
+   IDEA: an agar culture plate and a journal page; evidence you can see grow
+   PICTURE: a drawn culture plate with antibiotic discs and clear zones, labelled
+   COLOUR and TYPE: white ground, deep teal ink fields, blood-agar crimson accent; Source Serif 4 titles, Inter text
+   LAYOUT: sticky top bar, hash-routed sections, full-width teal bands, one calm reading column for notes */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1517);--paper:light-dark(#f3f7f7,#11201f);--ink:light-dark(#11201f,#e6efee);--mute:light-dark(#4b5e5f,#9fb3b2);
+--teal:light-dark(#0d4f55,#0f3e43);--teal-ink:#eaf6f5;--line:light-dark(#d6e2e1,#22393a);--acc:light-dark(#b3122e,#ff6b7f);--acc2:light-dark(#e6a92e,#f2c25a);
+--agar:light-dark(#f4dcc0,#c9a37c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.08;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(26px,3.2vw,36px)}h3{font-size:21px;line-height:1.25}
+p{margin:0 0 1em}a{color:inherit}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.read{max-width:700px}
+.mute{color:var(--mute)}.small{font-size:14px}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc2);outline-offset:2px;border-radius:4px}
+/* top bar */
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;margin-right:auto}
+.brand b{font-family:"Source Serif 4",serif;font-size:19px}
+.brand small{display:block;font-weight:500;color:var(--mute);font-size:13px;line-height:1.2}
+nav.main{display:flex;gap:4px;flex-wrap:wrap}
+nav.main a{text-decoration:none;padding:10px 12px;border-radius:8px;min-height:44px;display:inline-flex;align-items:center;font-weight:500}
+nav.main a[aria-current=page]{background:var(--paper);color:var(--acc)}
+nav.main a:hover{background:var(--paper)}
+/* hero */
+.hero{background:var(--teal);color:var(--teal-ink)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero p.lede{font-size:19px;max-width:34em;color:#cfe6e4}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 20px;border-radius:999px;text-decoration:none;font-weight:600;border:2px solid transparent;cursor:pointer}
+.btn.pri{background:var(--acc);color:#fff}
+:root:not([data-theme=light]) .btn.pri{background:light-dark(#b3122e,#c8243f)}
+.btn.ghost{border-color:#8cc5c0;color:var(--teal-ink)}
+.btn.line{border-color:var(--line);background:var(--bg)}
+.creds{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:26px;font-size:14px;color:#b9d8d5}
+.creds span::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--acc2);margin-right:8px;vertical-align:middle}
+.plate{width:100%;max-width:520px;aspect-ratio:420/492;justify-self:center}
+.plate svg{width:100%;height:100%;display:block;overflow:visible}
+.plate text{font:600 14px Inter,sans-serif;fill:#eaf6f5}
+@media (prefers-reduced-motion:no-preference){.zone{transform-box:fill-box;transform-origin:center;animation:grow 2.4s cubic-bezier(.2,.7,.2,1) both}.zone.z2{animation-delay:.35s}.zone.z3{animation-delay:.7s}@keyframes grow{from{transform:scale(.2);opacity:0}to{transform:scale(1);opacity:1}}}
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:20px 22px;display:flex;flex-direction:column;gap:8px;text-decoration:none;transition:border-color .2s}
+.card:hover{border-color:var(--acc)}
+.card .meta{font-size:13px;color:var(--mute)}
+.card p{margin:0;color:var(--mute)}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--acc);margin-right:10px}
+.paper{background:var(--paper)}
+.sechead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.sechead p{margin:0;max-width:40em}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:16px;margin-top:8px}
+.stat{border-top:3px solid var(--teal);padding-top:10px}
+:root[data-theme=dark] .stat{border-color:#5fb0a8}
+.stat b{display:block;font-family:"Source Serif 4",serif;font-size:clamp(30px,4vw,42px);line-height:1}
+.stat span{font-size:14px;color:var(--mute)}
+/* filters */
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.tools input[type=search]{flex:1 1 240px;min-height:46px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:16px}
+.chip{min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:15px}
+.chip[aria-pressed=true]{background:var(--teal);color:var(--teal-ink);border-color:var(--teal)}
+/* publications */
+.yr{font-family:"Source Serif 4",serif;font-size:22px;margin:26px 0 8px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.pub{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.pub .t{font-weight:600}
+.pub .s{font-size:14px;color:var(--mute)}
+.pub .l{display:flex;gap:10px;align-items:start;font-size:14px;white-space:nowrap}
+.pub .l a{color:var(--acc)}
+.fa{font-size:12px;font-weight:600;color:var(--teal);border:1px solid currentColor;border-radius:999px;padding:1px 8px;margin-left:6px;white-space:nowrap}
+:root[data-theme=dark] .fa{color:#7cc7bf}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .fa{color:#7cc7bf}}
+/* article */
+article.note h1{margin-top:8px}
+article.note .body p,article.note .body li{font-size:18px;line-height:1.7}
+article.note .body h2{font-size:26px;margin-top:1.4em}
+.bottom{background:var(--paper);border-left:4px solid var(--acc);padding:16px 20px;border-radius:0 12px 12px 0;margin:24px 0}
+.clin{border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:24px 0}
+.refs{font-size:14.5px;color:var(--mute)}.refs li{margin-bottom:6px}.refs a{color:var(--acc);overflow-wrap:anywhere}
+.disc{font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-top:14px;margin-top:28px}
+/* about */
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.roles{list-style:none;padding:0;margin:0}
+.roles li{padding:14px 0;border-bottom:1px solid var(--line)}
+.roles b{display:block}
+/* form */
+form.contact{display:grid;gap:16px;max-width:640px}
+label{font-weight:600;font-size:15px;display:block;margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;min-height:46px;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:16px}
+.field textarea{min-height:160px;resize:vertical}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+.check input{width:22px;height:22px;margin-top:2px;flex:none}
+.note-box{background:var(--paper);border-radius:12px;padding:14px 18px;font-size:15px}
+.status{padding:12px 16px;border-radius:10px;font-weight:500;display:none}
+.status.show{display:block}.status.ok{background:light-dark(#e3f4f1,#143532)}.status.err{background:light-dark(#fde8eb,#3a1820)}
+.err-t{color:var(--acc);font-size:14px;margin-top:4px;display:none}
+.invalid .err-t{display:block}.invalid input,.invalid textarea,.invalid select{border-color:var(--acc)}
+/* socials + footer */
+.socials{display:flex;flex-wrap:wrap;gap:10px}
+.soc{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-weight:500;font-size:15px;background:var(--bg)}
+.soc svg{width:18px;height:18px;fill:currentColor}
+footer{background:var(--teal);color:#cfe6e4;font-size:15px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px}
+footer a{color:#fff}
+footer .soc{background:transparent;border-color:#3f7a78;color:#eaf6f5}
+.legal p{font-size:16.5px}
+[hidden]{display:none!important}
+@media(max-width:860px){.hero .wrap,.two,footer .wrap{grid-template-columns:minmax(0,1fr)}.plate{max-width:380px}}
+@media(max-width:600px){.top .wrap{gap:4px}nav.main{width:100%;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}nav.main::-webkit-scrollbar{display:none}nav.main a{flex:none;padding:10px}.pub{grid-template-columns:minmax(0,1fr)}.hero p.lede{font-size:17px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#home" aria-label="Home">
+    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="12" cy="13" r="3.2" fill="#b3122e"/><circle cx="21" cy="20" r="2.4" fill="#e6a92e"/><circle cx="13" cy="22" r="1.6" fill="currentColor"/></svg>
+    <span><b>Dr Sreethish Sasi</b><small>Infectious Diseases &amp; Internal Medicine</small></span>
+  </a>
+  <nav class="main" aria-label="Main">
+    <a href="#home">Home</a><a href="#evidence">Evidence notes</a><a href="#research">Research</a><a href="#about">About</a><a href="#contact">Contact</a>
+  </nav>
+</div></header>
+
+<main id="app">
+
+<!-- HOME -->
+<section data-view="home">
+  <div class="band hero"><div class="wrap">
+    <div>
+      <h1>Infections, explained with the evidence</h1>
+      <p class="lede">I'm an infectious diseases and internal medicine physician in Doha. Here I take the trials and guidelines that change how we treat infections and explain what they actually show, in plain language, with every source linked.</p>
+      <div class="cta"><a class="btn pri" href="#evidence">Read the evidence notes</a><a class="btn ghost" href="#research">See my research</a></div>
+      <div class="creds"><span>MBBS, Government Medical College Calicut</span><span>Physician in Qatar since 2017</span><span>ESCMID Local Champion, Qatar</span></div>
+    </div>
+    <div class="plate" role="img" aria-label="Drawing of a culture plate with three antibiotic discs. Two have wide clear zones where bacteria could not grow; one has none, showing resistance.">
+      <svg viewBox="-10 -44 420 492">
+        <defs>
+          <radialGradient id="ag" cx="45%" cy="40%" r="65%"><stop offset="0" stop-color="#f6e2c8"/><stop offset=".75" stop-color="#e9c49c"/><stop offset="1" stop-color="#d7a878"/></radialGradient>
+          <radialGradient id="rim" cx="50%" cy="50%" r="50%"><stop offset=".9" stop-color="#ffffff" stop-opacity="0"/><stop offset=".97" stop-color="#ffffff" stop-opacity=".55"/><stop offset="1" stop-color="#ffffff" stop-opacity=".15"/></radialGradient>
+          <pattern id="lawn" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.35" fill="#c99a6a"/><circle cx="6.5" cy="6" r="1.1" fill="#bd8c5c"/></pattern>
+          <filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#021c1f" flood-opacity=".55"/></filter>
+          <clipPath id="dish"><circle cx="200" cy="200" r="168"/></clipPath>
+        </defs>
+        <circle cx="200" cy="206" r="184" fill="#0a3c41" filter="url(#sh)"/>
+        <circle cx="200" cy="200" r="182" fill="#e4f1f0" opacity=".2"/>
+        <g clip-path="url(#dish)">
+          <circle cx="200" cy="200" r="168" fill="url(#ag)"/>
+          <circle cx="200" cy="200" r="168" fill="url(#lawn)"/>
+          <circle class="zone" cx="138" cy="150" r="66" fill="#f8ead7"/>
+          <circle class="zone z2" cx="262" cy="168" r="50" fill="#f8ead7"/>
+        </g>
+        <circle cx="200" cy="200" r="168" fill="url(#rim)"/>
+        <circle cx="200" cy="200" r="181" fill="none" stroke="#e4f1f0" stroke-opacity=".55" stroke-width="2"/>
+        <g font-family="Inter" font-weight="700" font-size="11" text-anchor="middle">
+          <circle cx="138" cy="150" r="15" fill="#fff" stroke="#0d4f55" stroke-width="2"/><text x="138" y="154" fill="#0d4f55" style="fill:#0d4f55">A</text>
+          <circle cx="262" cy="168" r="15" fill="#fff" stroke="#0d4f55" stroke-width="2"/><text x="262" y="172" style="fill:#0d4f55">B</text>
+          <circle cx="196" cy="282" r="15" fill="#fff" stroke="#b3122e" stroke-width="2"/><text x="196" y="286" style="fill:#b3122e">C</text>
+        </g>
+        <path d="M70 -18 L110 96" stroke="#eaf6f5" stroke-width="1.5"/><circle cx="110" cy="96" r="3" fill="#eaf6f5"/><text x="0" y="-26">Clear zone: bacteria killed (susceptible)</text>
+        <path d="M300 418 L210 292" stroke="#eaf6f5" stroke-width="1.5"/><circle cx="210" cy="292" r="3" fill="#eaf6f5"/><text x="200" y="436">No zone: bacteria grow (resistant)</text>
+      </svg>
+    </div>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <div class="sechead"><div><h2>Latest evidence notes</h2><p class="mute">Short, referenced explainers for patients, families and colleagues.</p></div><a class="btn line" href="#evidence">All notes</a></div>
+    <div class="grid" id="homeNotes"></div>
+  </div></div>
+
+  <div class="band paper"><div class="wrap">
+    <div class="sechead"><div><h2>Research</h2><p class="mute">Clinical research from Qatar on tuberculosis, resistant bacteria, fungal infections and the infections that follow immunosuppression.</p></div><a class="btn line" href="#research">Publications</a></div>
+    <div class="stats">
+      <div class="stat"><b>37</b><span>papers indexed on PubMed</span></div>
+      <div class="stat"><b>20</b><span>as first author</span></div>
+      <div class="stat"><b>2019–2026</b><span>publishing years</span></div>
+      <div class="stat"><b>3</b><span>editorial and society roles</span></div>
+    </div>
+  </div></div>
+
+  <div class="band"><div class="wrap two">
+    <div><h2>Follow along</h2><p class="mute">Shorter versions of these notes, reels and myth-busters go out on social media most days.</p><div class="socials" data-socials></div></div>
+    <div class="note-box"><h3>Have a question about a topic, a talk invitation or a research idea?</h3><p class="mute">I read every message. Please don't include your own medical details.</p><a class="btn pri" href="#contact">Get in touch</a></div>
+  </div></div>
+</section>
+
+<!-- EVIDENCE LIST -->
+<section data-view="evidence" hidden>
+  <div class="band"><div class="wrap">
+    <h1>Evidence notes</h1>
+    <p class="mute read">What the trials and guidelines say, written so you can follow the reasoning and check the sources yourself. Each note ends with its references.</p>
+    <div class="tools" role="search">
+      <input type="search" id="noteQ" placeholder="Search notes, e.g. sepsis, penicillin" aria-label="Search evidence notes">
+      <div id="noteTags" class="tools" style="margin:0"></div>
+    </div>
+    <div class="grid" id="noteList"></div>
+    <p id="noteEmpty" class="mute" hidden>No notes match that search yet. Try another word, or tell me what you'd like covered.</p>
+  </div></div>
+</section>
+
+<!-- SINGLE NOTE -->
+<section data-view="note" hidden>
+  <div class="band"><div class="wrap"><article class="note read" id="noteView"></article></div></div>
+</section>
+
+<!-- RESEARCH -->
+<section data-view="research" hidden>
+  <div class="band"><div class="wrap">
+    <h1>Research and publications</h1>
+    <p class="mute read">My work sits mostly in clinical infectious diseases in Qatar: tuberculosis, resistant bacteria such as MRSA, unusual bacterial and fungal infections, and infection risk in people on immune-modifying treatment. The list below is drawn from PubMed; a few earlier and non-indexed papers are not shown.</p>
+    <div class="tools">
+      <input type="search" id="pubQ" placeholder="Search titles or journals" aria-label="Search publications">
+      <button class="chip" id="pubFirst" aria-pressed="false">First author only</button>
+    </div>
+    <p class="small mute" id="pubCount"></p>
+    <div id="pubList"></div>
+    <p class="small" style="margin-top:22px"><a href="https://pubmed.ncbi.nlm.nih.gov/?term=Sasi+Sreethish%5BAuthor%5D" rel="noopener">Full author search on PubMed</a></p>
+  </div></div>
+</section>
+
+<!-- ABOUT -->
+<section data-view="about" hidden>
+  <div class="band"><div class="wrap two">
+    <div class="read">
+      <h1>About me</h1>
+      <p>I'm Dr Sreethish Sasi, a physician trained in internal medicine and adult infectious diseases. I have worked at Hamad Medical Corporation in Doha since 2017, and before that I studied medicine at Government Medical College, Calicut, in Kerala.</p>
+      <p>Most of my clinical days are spent on the infections that don't follow the textbook: tuberculosis in unusual places, resistant hospital bacteria, fungal infections in people whose immune systems are under pressure, and fevers in travellers. That work drives my research, and it's also why I started writing here.</p>
+      <p>A lot of what people hear about infections is either out of date or simply wrong. "Finish the whole course." "The flu shot gave me flu." "I'm allergic to penicillin." The evidence on each of these has moved, and I'd like it to reach people outside hospital meeting rooms.</p>
+      <h2>How I write</h2>
+      <p>Every note cites its sources, preferably the original trial or guideline, with a link so you can check it. When the evidence is weak or mixed I'll say so. I don't promote drugs, products or companies, and I never write about identifiable patients.</p>
+      <p class="small mute">Views here are my own and do not represent my employer or any organisation I'm affiliated with.</p>
+    </div>
+    <div>
+      <h2>Roles</h2>
+      <ul class="roles">
+        <li><b>Infectious diseases and internal medicine physician</b><span class="mute">Hamad Medical Corporation, Doha, Qatar</span></li>
+        <li><b>ESCMID Local Champion, Qatar</b><span class="mute">2026–2029</span></li>
+        <li><b>Associate Editor</b><span class="mute">African Journal of AIDS Research</span></li>
+        <li><b>Guest Editor</b><span class="mute">JoVE (Journal of Visualized Experiments)</span></li>
+        <li><b>Research interests</b><span class="mute">Antimicrobial resistance, tuberculosis, HIV, fungal infections</span></li>
+      </ul>
+      <h3 style="margin-top:28px">Find me elsewhere</h3>
+      <div class="socials" data-socials data-all></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- CONTACT -->
+<section data-view="contact" hidden>
+  <div class="band"><div class="wrap two">
+    <div>
+      <h1>Get in touch</h1>
+      <p class="mute read">Questions about something I've written, a correction, an invitation to speak or teach, media requests, or an idea for a research collaboration. I read everything, though it may take me a few days to reply.</p>
+      <form class="contact" id="contactForm" novalidate>
+        <div class="field"><label for="cName">Your name</label><input id="cName" name="name" autocomplete="name" required><div class="err-t">Please add your name.</div></div>
+        <div class="field"><label for="cEmail">Email address</label><input id="cEmail" name="email" type="email" autocomplete="email" required><div class="err-t">Please add an email address I can reply to.</div></div>
+        <div class="field"><label for="cType">What's it about?</label>
+          <select id="cType" name="topic">
+            <option>A question about one of my notes or posts</option><option>A correction or feedback</option><option>Speaking or teaching invitation</option><option>Media or interview request</option><option>Research collaboration</option><option>Something else</option>
+          </select></div>
+        <div class="field"><label for="cMsg">Message</label><textarea id="cMsg" name="message" required maxlength="4000"></textarea><div class="err-t">Please write a short message.</div></div>
+        <div class="field"><label class="check"><input type="checkbox" id="cAgree" required> <span>I understand this form is not for personal medical advice, and I haven't included my own or anyone else's health details.</span></label><div class="err-t">Please tick this box to send.</div></div>
+        <input type="text" name="botcheck" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+        <div><button class="btn pri" type="submit" id="cSend">Send message</button></div>
+        <div class="status" id="cStatus" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+    <div>
+      <div class="note-box">
+        <h3>Before you write</h3>
+        <p>I can't comment on individual cases, test results or treatment plans by email or social media. That needs a doctor who can examine you and see your records.</p>
+        <p style="margin:0"><b>If you feel seriously unwell, don't wait for a reply.</b> In Qatar, call 999 or go to the nearest emergency department.</p>
+      </div>
+      <h3 style="margin-top:26px">Or message me on</h3>
+      <div class="socials" data-socials data-all></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- LEGAL -->
+<section data-view="legal" hidden>
+  <div class="band"><div class="wrap read legal">
+    <h1>Disclaimer and privacy</h1>
+    <h2>Education only</h2>
+    <p>Everything on this website is general health education. It is not medical advice, it is not a diagnosis, and reading it does not create a doctor–patient relationship. Evidence changes, and what is right for one person may be wrong for another. Please speak to your own doctor before changing or stopping any treatment.</p>
+    <p>If you think you or someone else has a medical emergency, call 999 in Qatar, or your local emergency number, straight away.</p>
+    <h2>Independence</h2>
+    <p>I don't accept payment to write about drugs, devices or companies, and nothing here is advertising. If that ever changes for a particular piece, the piece will say so clearly at the top. Opinions are my own and not those of my employer.</p>
+    <h2>Patient confidentiality</h2>
+    <p>I never publish names, photographs, images or details that could identify a patient. Clinical stories, when I use them, are composites or are taken from already published, de-identified case reports.</p>
+    <h2>Your messages and data</h2>
+    <p>When you use the contact form, your name, email address and message are sent to my email inbox so I can reply. I don't sell or share them, I don't add you to any mailing list without asking, and I delete messages I no longer need. This site does not use advertising trackers. You can ask me at any time to delete what you've sent.</p>
+    <h2>Copyright</h2>
+    <p>Text and graphics are mine unless stated. Figures and data from published studies are credited to their authors and journals, with links to the originals.</p>
+    <p class="small mute">Last updated <span id="legalDate">9 December 2026</span>.</p>
+  </div></div>
+</section>
+
+</main>
+
+<footer class="band"><div class="wrap">
+  <div>
+    <p style="font-family:'Source Serif 4',serif;font-size:22px;color:#fff;margin-bottom:6px">Dr Sreethish Sasi</p>
+    <p>Infectious diseases and internal medicine, Doha, Qatar.</p>
+    <p class="small"><b>Education only, not medical advice.</b> Content on this site is general information and doesn't replace care from your own doctor. In an emergency in Qatar, call 999. <a href="#legal">Disclaimer and privacy</a></p>
+    <p class="small" style="margin:0">© <span id="yr">2026</span> Sreethish Sasi. Views are my own.</p>
+  </div>
+  <div><p style="color:#fff;font-weight:600">Follow</p><div class="socials" data-socials data-all></div></div>
+</div></footer>
+
+<script>
+const PUBS=[{"y": "2026", "t": "Adjunctive infliximab for paradoxical reactions and immune reconstitution inflammatory syndrome in central nervous system tuberculosis: a scoping review", "j": "Expert Rev Anti Infect Ther", "a": "Sasi S, Koleri J, Ittaman A et al", "f": true, "pmid": "42961299", "doi": "10.1080/14787210.2026.2758349"}, {"y": "2026", "t": "Primary cerebral pheohyphomycosis in an immunocompetent adult: A case report and review of the literature", "j": "IDCases", "a": "Hamad H, Khattab MA, Salah HE et al", "f": false, "pmid": "42965136", "doi": "10.1016/j.idcr.2026.e02808"}, {"y": "2026", "t": "Invasive Melioidosis as a Presenting Feature of Fever in a Returning Traveler: A Rare Case Report From Qatar and Review of the Literature", "j": "Clin Med Insights Case Rep", "a": "Al-Dubai H, Mohamed S, Sasi S et al", "f": false, "pmid": "43105101", "doi": "10.1177/11795476261501209"}, {"y": "2026", "t": "Emerging insights into Panton-Valentine leukocidin-producing methicillin-resistant Staphylococcus aureus in Gulf Cooperation Council countries: A scoping review", "j": "Qatar Med J", "a": "Sasi S, Omrani AS, Paul T et al", "f": true, "pmid": "42799093", "doi": "10.5339/qmj.2026.63"}, {"y": "2026", "t": "Longitudinal Plasma Proteome of Pfizer/BNT162b2 Pre- and Postbooster Vaccinated Healthy Individuals Reveals Distinct Protein Profiles upon SARS-CoV-2 Spike Protein Stimulation", "j": "J Proteome Res", "a": "Raheed T, Therachiyil L, Inchakalody V et al", "f": false, "pmid": "41631862", "doi": "10.1021/acs.jproteome.5c00962"}, {"y": "2026", "t": "A rare case of concurrent longitudinally extensive myelitis and retinal vein occlusion", "j": "IDCases", "a": "Koleri J, Al Samawi MSA, Ahmedullah HS et al", "f": false, "pmid": "41641345", "doi": "10.1016/j.idcr.2026.e02501"}, {"y": "2025", "t": "Challenging case of bacterial meningitis due to Moraxella osloensis diagnosed by 16s rRNA sequencing", "j": "Qatar Med J", "a": "Sasi S, Hamed M, Eltayeb F et al", "f": true, "pmid": "41953247", "doi": "10.5339/qmj.2025.122"}, {"y": "2025", "t": "Significance, clinical spectrum, and microbiological evaluation of Actinomyces blood stream infections", "j": "IJID Reg", "a": "Ali M, Razok A, Sasi S et al", "f": false, "pmid": "41143071", "doi": "10.1016/j.ijregi.2025.100769"}, {"y": "2025", "t": "Complicated septic arthritis of the sternoclavicular joint due to Bacteroides fragilis in a healthy middle-aged woman; A case report and literature review", "j": "IDCases", "a": "Alzibdeh AH, Aljaziri O, Nair AP et al", "f": false, "pmid": "41127464", "doi": "10.1016/j.idcr.2025.e02388"}, {"y": "2025", "t": "Epidemiological, clinical, and microbiological characteristics of listeriosis in Qatar: A retrospective study", "j": "Qatar Med J", "a": "Sasi S, Goravey W, Balushi SA et al", "f": true, "pmid": "40978187", "doi": "10.5339/qmj.2025.87"}, {"y": "2025", "t": "Central line-associated Cyberlindnera fabianii fungemia: A case report and review of diagnostic and therapeutic challenges", "j": "Qatar Med J", "a": "Sasi S, Ali GA, Salah H et al", "f": true, "pmid": "40969724", "doi": "10.5339/qmj.2025.90"}, {"y": "2025", "t": "Candida glabrata chorioamnionitis following IVF pregnancy", "j": "IDCases", "a": "Koleri J, Hamad HG, Ben Abid F et al", "f": false, "pmid": "40735449", "doi": "10.1016/j.idcr.2025.e02325"}, {"y": "2025", "t": "Emerging Insights into Corynebacterium Kroppenstedtii Complex Associated Breast Abscesses: A Retrospective Study", "j": "Infect Drug Resist", "a": "Sasi S, Hamed MMM, Abdel Hadi HEA et al", "f": true, "pmid": "40376031", "doi": "10.2147/IDR.S501554"}, {"y": "2025", "t": "Risk of Serious Infections in Patients Treated With Biologic or Targeted-synthetic Disease Modifying Antirheumatic Drugs in Qatar", "j": "Immun Inflamm Dis", "a": "Sasi S, Hadi HA, Chaponda M et al", "f": true, "pmid": "40230031", "doi": "10.1002/iid3.70195"}, {"y": "2025", "t": "Recurrent Vulvovaginal Candidiasis Caused by Fluconazole-Resistant Candida albicans: A Retrospective Study", "j": "Cureus", "a": "Sasi S, Abdelmajid A, Salah H et al", "f": true, "pmid": "40091959", "doi": "10.7759/cureus.78906"}, {"y": "2025", "t": "Cardiac tamponade due to influenza B infection in a young immunocompetent female: A case report and review of literature", "j": "Qatar Med J", "a": "Sasi S, Ben Abid F, Altayeb Alamin M et al", "f": true, "pmid": "40454416", "doi": "10.5339/qmj.2025.26"}, {"y": "2024", "t": "Odoribacter splanchnicus bacteremia secondary to acute appendicitis: a case report with review of literature", "j": "J Surg Case Rep", "a": "Sasi S, Nair AP, Doiphode S et al", "f": true, "pmid": "38800504", "doi": "10.1093/jscr/rjae328"}, {"y": "2024", "t": "Hepatic micro-abscesses as an unusual initial presentation of systemic lupus erythematosus: A case report", "j": "Clin Case Rep", "a": "Sasi S, Eltahir M, Ibrahim E et al", "f": true, "pmid": "38681037", "doi": "10.1002/ccr3.8586"}, {"y": "2024", "t": "Unveiling rare and severe complications of respiratory viruses: A diverse case series of influenza A, influenza B, and Covid-19", "j": "Qatar Med J", "a": "Sasi S, Kolleri J, Ben Abid F et al", "f": true, "pmid": "38680400", "doi": "10.5339/qmj.2024.qitc.16"}, {"y": "2023", "t": "Disseminated tuberculosis masquerading as Tolosa-Hunt syndrome in initial presentation: A case report with literature review", "j": "Radiol Case Rep", "a": "Sasi S, Nair AP, Kolleri J et al", "f": true, "pmid": "36712191", "doi": "10.1016/j.radcr.2023.01.024"}, {"y": "2023", "t": "Endogenous endophthalmitis due to Serratia marcescens secondary to late-onset empyema Post-Cardiac surgery in an End-Stage renal disease patient on peritoneal dialysis", "j": "Clin Case Rep", "a": "Sasi S, Faraj H, Barazi R et al", "f": true, "pmid": "36852121", "doi": "10.1002/ccr3.6997"}, {"y": "2023", "t": "Factors associated with immediate postoperative pulmonary complications after Appendectomies under general anesthesia: A retrospective analysis", "j": "Qatar Med J", "a": "Kumar N, Ayasa MA, Krishnadas CP et al", "f": false, "pmid": "38089669", "doi": "10.5339/qmj.2023.20"}, {"y": "2022", "t": "Intrauterine infection and postpartum bacteremia due to Streptococcus gallolyticus subsp gallolyticus: An emerging concern", "j": "IDCases", "a": "Sasi S, Abid FB, Wilson GJ et al", "f": true, "pmid": "35815109", "doi": "10.1016/j.idcr.2022.e01562"}, {"y": "2022", "t": "Clinical and Epidemiological Characteristics of Stenotrophomonas maltophilia Associated Lower Respiratory Tract Infections in Qatar: A Retrospective Study", "j": "Cureus", "a": "Nair AP, Sasi S, Al Maslamani M et al", "f": false, "pmid": "35449666", "doi": "10.7759/cureus.23263"}, {"y": "2022", "t": "Myasthenia Gravis and Myeloproliferative Neoplasms - Mere Association or Paraneoplastic Neurologic Syndrome: A Mini-Review", "j": "Acta Biomed", "a": "Sasi S, Mohamed M, Chitrambika P et al", "f": true, "pmid": "35075066", "doi": "10.23750/abm.v92i6.12180"}, {"y": "2021", "t": "Time for change in practice of in-patient oxygen therapy: a period-limited, multidimensional approach to improve oxygen prescription compliance: quality improvement project at Hamad General Hospital, Qatar", "j": "BMJ Open Qual", "a": "Rose S, Sardar S, Sasi S et al", "f": false, "pmid": "34815252", "doi": "10.1136/bmjoq-2021-001574"}, {"y": "2021", "t": "Increased Fracture Risk After Bariatric Surgery: a Case-Controlled Study with a Long-Term Follow-Up", "j": "Obes Surg", "a": "Alsaed OS, Al-Allaf AW, Elgenaied I et al", "f": false, "pmid": "34462846", "doi": "10.1007/s11695-021-05655-9"}, {"y": "2021", "t": "Isolated facial diplegia: A rare presentation of Guillain-Barre syndrome", "j": "Clin Case Rep", "a": "Sardar S, Sasi S, Menik Arachchige S et al", "f": false, "pmid": "34322247", "doi": "10.1002/ccr3.4473"}, {"y": "2021", "t": "Case Report: Prolonged Viral Shedding in Six COVID-19 Patients", "j": "Am J Trop Med Hyg", "a": "Alsaud AE, Nair AP, Matarneh AS et al", "f": false, "pmid": "33626020", "doi": "10.4269/ajtmh.20-0933"}, {"y": "2021", "t": "Association of polycythemia vera with positive JAK2V617F mutation and myasthenia gravis: A report of two cases", "j": "Clin Case Rep", "a": "Sasi S, Yassin MA, Kamran S et al", "f": true, "pmid": "33489209", "doi": "10.1002/ccr3.3574"}, {"y": "2020", "t": "Epidemiological characteristics of de novo hepatitis B infection in liver transplant recipients-An experience from a tertiary care centre in Qatar", "j": "Transpl Infect Dis", "a": "Nair AP, Sasi S, Al-Maslamani MS et al", "f": false, "pmid": "32790961", "doi": "10.1111/tid.13444"}, {"y": "2020", "t": "Clinical Outcome of Eosinophilia in Patients with COVID-19: A Controlled Study", "j": "Acta Biomed", "a": "Nair AP, Soliman A, Al Masalamani MA et al", "f": false, "pmid": "33525219", "doi": "10.23750/abm.v91i4.10564"}, {"y": "2020", "t": "Prevalence, clinical manifestations, and biochemical data of type 2 diabetes mellitus versus nondiabetic symptomatic patients with COVID-19: A comparative study", "j": "Acta Biomed", "a": "Soliman AT, Prabhakaran Nair A, Al Masalamani MS et al", "f": false, "pmid": "32921708", "doi": "10.23750/abm.v91i3.10214"}, {"y": "2020", "t": "A Case of COVID-19 in a Patient with Asymptomatic Hemoglobin D Thalassemia and Glucose-6-Phosphate Dehydrogenase Deficiency", "j": "Am J Case Rep", "a": "Sasi S, Yassin MA, Nair AP et al", "f": true, "pmid": "32697769", "doi": "10.12659/AJCR.925788"}, {"y": "2020", "t": "A Rare Case of Acquired Hemolytic Anemia and Pancytopenia Secondary to Pernicious Anemia", "j": "Case Rep Oncol", "a": "Sasi S, Yassin MA", "f": true, "pmid": "32774276", "doi": "10.1159/000507981"}, {"y": "2020", "t": "A Case of Acquired von Willebrand Disease Secondary to Myeloproliferative Neoplasm", "j": "Case Rep Oncol", "a": "Sasi S, Yassin MA, Fadul AM", "f": true, "pmid": "32774267", "doi": "10.1159/000507883"}, {"y": "2019", "t": "Neurogenic Pulmonary Edema Following a Seizure: A Case Report and Literature Review", "j": "Case Rep Neurol Med", "a": "Suhail Najim M, Ali Mohammed Hammamy R, Sasi S", "f": false, "pmid": "31687236", "doi": "10.1155/2019/6867042"}];
+</script>
+<script>
+{
+const SITE={
+  // FormSubmit (free). After activation, replace the address with the private alias FormSubmit emails you.
+  formEndpoint:"https://formsubmit.co/ajax/"+["tazocinhotline","gmail.com"].join("@")
+};
+const SOCIAL=[
+  {n:"Instagram",h:"https://www.instagram.com/sreethishmd_iddoc/",i:"M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1.1.4 2.2.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1.1.4-2.2.4-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1.1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1.1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2zm0 4.6a5.2 5.2 0 1 0 0 10.4 5.2 5.2 0 0 0 0-10.4zm0 8.6a3.4 3.4 0 1 1 0-6.8 3.4 3.4 0 0 1 0 6.8zm5.4-9.9a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z"},
+  {n:"YouTube",h:"https://www.youtube.com/@tazocin_hotline",i:"M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1c.4-1.6.5-4.8.5-4.8s0-3.2-.5-4.8zM9.7 15.1V8.9L15.5 12l-5.8 3.1z"},
+  {n:"LinkedIn",h:"https://www.linkedin.com/in/dr-sreethish-sasi-73988b130/",i:"M20.4 2H3.6A1.6 1.6 0 0 0 2 3.6v16.8A1.6 1.6 0 0 0 3.6 22h16.8a1.6 1.6 0 0 0 1.6-1.6V3.6A1.6 1.6 0 0 0 20.4 2zM8 19H5V9.5h3V19zM6.5 8.2a1.7 1.7 0 1 1 0-3.5 1.7 1.7 0 0 1 0 3.5zM19 19h-3v-4.6c0-1.1 0-2.5-1.5-2.5S12.7 13 12.7 14.3V19h-3V9.5h2.9v1.3a3.1 3.1 0 0 1 2.8-1.6c3 0 3.6 2 3.6 4.6V19z"},
+  {n:"Threads",h:"https://www.threads.net/@sreethishmd_iddoc",i:"M16.7 11.3l-.3-.1c-.2-3-1.8-4.7-4.6-4.7-1.7 0-3.1.7-3.9 2l1.5 1c.6-.9 1.6-1.1 2.4-1.1 1 0 1.7.3 2.1.9.3.4.5 1 .6 1.7-.8-.1-1.7-.2-2.6-.1-2.6.1-4.3 1.7-4.2 3.8.1 1.1.6 2 1.5 2.6.8.5 1.8.8 2.8.7 1.4-.1 2.5-.6 3.2-1.6.6-.7.9-1.7 1-2.9.7.4 1.2 1 1.4 1.6.5 1.1.5 2.9-1 4.4-1.3 1.3-2.9 1.9-5.3 1.9-2.6 0-4.6-.9-5.9-2.5-1.2-1.6-1.9-3.8-1.9-6.6s.6-5 1.9-6.6C6.7 3.9 8.7 3 11.3 3c2.7 0 4.7.9 6 2.5.7.8 1.1 1.8 1.4 3l1.8-.5c-.4-1.4-1-2.7-1.8-3.7C17 2.3 14.5 1.2 11.3 1.2 8.1 1.2 5.6 2.3 4 4.4 2.5 6.3 1.8 8.8 1.7 12c0 3.2.8 5.7 2.3 7.6 1.6 2.1 4.1 3.2 7.3 3.2 2.9 0 4.9-.8 6.6-2.4 2.2-2.2 2.1-4.9 1.4-6.6-.5-1.1-1.4-2-2.6-2.5zm-4.8 4.5c-1.1.1-2.2-.4-2.3-1.4 0-.8.6-1.6 2.4-1.7h.6c.6 0 1.2.1 1.8.2-.2 2.5-1.4 2.9-2.5 2.9z"},
+  {n:"Facebook",h:"https://www.facebook.com/profile.php?id=61582913776177",i:"M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.3v7A10 10 0 0 0 22 12z"},
+  {n:"X",h:"https://x.com/sreethishsasi",i:"M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L1.8 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.5l11.2 14.5z"}
+];
+const NOTES=[
+ {s:"antibiotic-course",d:"2026-12-08",tags:["Antibiotics","Stewardship"],t:"Do you really have to finish the whole antibiotic course?",sum:"The most repeated piece of antibiotic advice has surprisingly little trial evidence behind it. Here's what the newer trials show.",
+  b:`<p>"Always finish the course" is probably the antibiotic advice you've heard most often. It sounds responsible. The trouble is that when you go looking for the trials behind it, there isn't much there.</p>
+<p>The idea came from the early antibiotic era, when the worry was that stopping too soon would let surviving bacteria "learn" resistance. We now understand resistance differently. It is mostly selected by exposure: every extra day of antibiotic gives the resistant bacteria already living in your gut and on your skin more room to take over. In 2017, a group of UK infection specialists made this case in the BMJ under the blunt title "The antibiotic course has had its day".</p>
+<h2>What the trials show</h2>
+<p><b>Pneumonia.</b> In the PTC trial from France, adults admitted with community-acquired pneumonia who were clinically stable after 3 days of a beta-lactam antibiotic were randomised to stop or to carry on to 8 days. Stopping at 3 days was non-inferior for cure at day 15.</p>
+<p><b>Bloodstream infection.</b> The BALANCE trial randomised 3,608 hospitalised adults with bacteraemia across 74 hospitals, more than half of them in intensive care, to 7 or 14 days of antibiotics. By 90 days, 14.5% had died in the 7-day group and 16.1% in the 14-day group. Seven days was non-inferior.</p>
+<p>Neither trial says "stop when you feel better" for everyone. Both excluded infections that we know need long treatment, and BALANCE left out <i>Staphylococcus aureus</i> bacteraemia, which still needs a longer course.</p>
+<div class="bottom"><b>Bottom line.</b> The rule I'd rather people remember is the right drug, at the right dose, for the shortest time that works for that infection in that person. Please don't stop a prescription on your own, though. Ask the doctor who prescribed it how many days you need and why.</div>
+<div class="clin"><b>For colleagues.</b> Some infections still need long, fixed courses: tuberculosis, endocarditis, osteomyelitis, undrained abscesses and <i>S. aureus</i> bacteraemia among them. Shorter is a default to justify departing from, not a blanket rule.</div>`,
+  r:[["Llewelyn MJ, et al. The antibiotic course has had its day. BMJ 2017;358:j3418.","https://doi.org/10.1136/bmj.j3418"],["Dinh A, et al. Discontinuing β-lactam treatment after 3 days for patients with community-acquired pneumonia in non-critical care wards (PTC). Lancet 2021;397:1195-1203.","https://doi.org/10.1016/S0140-6736(21)00313-5"],["BALANCE Investigators. Antibiotic treatment for 7 versus 14 days in patients with bloodstream infections. N Engl J Med 2025;392:1065-78.","https://doi.org/10.1056/NEJMoa2404991"]]},
+ {s:"penicillin-allergy",d:"2026-12-09",tags:["Antibiotics","Allergy"],t:"“Allergic to penicillin”: the label that usually isn't true",sum:"About one in ten people carry a penicillin allergy label. Fewer than one in twenty have a real, clinically important allergy.",
+  b:`<p>"Allergic to penicillin" is one of the most common things written in a medical file. In my experience it's also one of the least questioned.</p>
+<p>A 2019 review in JAMA by Shenoy and colleagues pulled the evidence together. About 10% of people in the United States report a penicillin allergy, but fewer than 5% of them have a clinically important reaction when tested. Many labels come from a childhood rash during a viral illness, a family history, or a side effect such as nausea that was never an allergy at all.</p>
+<h2>Why it matters</h2>
+<ul><li>True IgE-mediated allergy fades with time. Roughly 80% of people who were genuinely allergic tolerate penicillin again after 10 years.</li>
+<li>Cross-reactivity between penicillins and cephalosporins is about 2%, much lower than the 8 to 10% many of us were taught.</li>
+<li>The label isn't harmless. It pushes doctors towards broader, less effective or more toxic antibiotics, and it's linked to higher rates of MRSA, VRE and <i>C. difficile</i>.</li></ul>
+<div class="bottom"><b>Bottom line.</b> If you carry this label, ask your doctor whether it can be reviewed, or whether you can be referred for testing. Please don't test it yourself by taking a dose at home.</div>
+<div class="clin"><b>For colleagues.</b> A careful history sorts many labels into low risk. For low-risk histories, direct oral challenge is supported by randomised evidence (the PALACE trial, JAMA Intern Med 2023) and avoids skin testing in many patients.</div>`,
+  r:[["Shenoy ES, Macy E, Rowe T, Blumenthal KG. Evaluation and management of penicillin allergy: a review. JAMA 2019;321(2):188-99.","https://doi.org/10.1001/jama.2018.19283"]]},
+ {s:"how-superbugs-are-made",d:"2026-12-08",tags:["Resistance","Global health"],t:"How a superbug is actually made",sum:"Resistance isn't something bacteria decide to develop. It's selected, mostly by us. The numbers are larger than most people expect.",
+  b:`<p>An infection is millions of bacteria. By chance, a tiny number carry a mutation, or a borrowed gene, that lets them survive a particular antibiotic. When the drug is given, the sensitive bacteria die, which is the point. The resistant few are left with no competition. They multiply, and the next time that drug is used it does nothing.</p>
+<p>That is selection, and it happens every time an antibiotic is used, needed or not. It's why an antibiotic taken for a cold isn't just useless, it's quietly harmful.</p>
+<h2>How big is the problem?</h2>
+<p>The Global Research on Antimicrobial Resistance (GRAM) study estimated that in 2019 about 1.27 million deaths worldwide were directly caused by drug-resistant bacteria, more than HIV/AIDS or malaria that year. A later analysis of trends from 1990 to 2021 forecast about 1.91 million deaths a year directly attributable to resistance by 2050, with adults over 70 bearing most of the increase. Among the bacteria, MRSA deaths rose the most, and among Gram-negatives, resistance to carbapenems rose fastest.</p>
+<p>The same analysis also showed what works: deaths from resistance fell by more than half in children under five between 1990 and 2021, largely through prevention.</p>
+<div class="bottom"><b>Bottom line.</b> What slows resistance down isn't glamorous. Vaccines, so there are fewer infections to treat. Clean hands, in and out of hospital. Antibiotics only for infections that are actually bacterial. And the shortest course that works.</div>`,
+  r:[["Antimicrobial Resistance Collaborators. Global burden of bacterial antimicrobial resistance in 2019: a systematic analysis. Lancet 2022;399:629-55.","https://doi.org/10.1016/S0140-6736(21)02724-0"],["GBD 2021 Antimicrobial Resistance Collaborators. Global burden of bacterial antimicrobial resistance 1990-2021: a systematic analysis with forecasts to 2050. Lancet 2024;404:1199-226.","https://doi.org/10.1016/S0140-6736(24)01867-1"]]},
+ {s:"sepsis-signs",d:"2026-12-09",tags:["Sepsis","Emergencies"],t:"Sepsis: the signs every family should know",sum:"Sepsis is missed because early on it looks like “just a bad infection”. These are the warning signs that mean don't wait.",
+  b:`<p>Sepsis isn't a germ. It's what happens when the body's response to an infection starts damaging its own organs. Any infection can trigger it: pneumonia, a urine infection, an infected wound. And the clock matters.</p>
+<p>A global analysis published in the Lancet estimated about 49 million cases and 11 million sepsis-related deaths in 2017, roughly one in five deaths worldwide.</p>
+<h2>Warning signs in adults</h2>
+<ul><li>Slurred speech or new confusion</li><li>Extreme shivering or muscle pain</li><li>Passing no urine all day</li><li>Severe breathlessness</li><li>A feeling of "I might die"</li><li>Skin that is mottled, bluish or very pale</li></ul>
+<div class="bottom"><b>Bottom line.</b> If someone has an infection and any of these signs, don't wait it out at home. In Qatar call 999 or go straight to the emergency department, and ask the team plainly: could this be sepsis?</div>
+<div class="clin"><b>For colleagues.</b> The 2021 Surviving Sepsis Campaign guidelines recommend against using qSOFA alone as a screening tool, and favour antibiotics within one hour when shock is present or sepsis is probable.</div>`,
+  r:[["Rudd KE, et al. Global, regional, and national sepsis incidence and mortality, 1990-2017. Lancet 2020;395:200-11.","https://doi.org/10.1016/S0140-6736(19)32989-7"],["Evans L, et al. Surviving Sepsis Campaign: international guidelines for management of sepsis and septic shock 2021. Intensive Care Med 2021;47:1181-247.","https://doi.org/10.1007/s00134-021-06506-y"]]},
+ {s:"flu-shot-myth",d:"2026-12-09",tags:["Vaccines","Myths"],t:"“The flu shot gave me the flu.” Did it?",sum:"A randomised, placebo-controlled trial answered this in 1996. The injected vaccine contains no live virus and can't cause influenza.",
+  b:`<p>I hear this every winter, and I understand why people believe it. You have the vaccine, and two days later you feel rotten. But the injected flu vaccine contains no live virus. It cannot give you influenza.</p>
+<h2>The trial</h2>
+<p>In 1996, Nichol and colleagues randomised 849 healthy working adults to the flu vaccine or a salt-water placebo, double-blind, so neither the volunteers nor the researchers knew who got what. Fever, muscle aches, tiredness, malaise or headache were reported by 35.2% after placebo and 34.1% after the vaccine. No difference. The one real difference was a sore arm (63.8% versus 24.1%).</p>
+<p>So why do people feel ill? Other winter viruses are circulating at the same time, and in that trial a coincidental cold was the strongest predictor of symptoms. Protection also takes about two weeks to build, so an infection caught just before or after the jab isn't prevented.</p>
+<div class="bottom"><b>Bottom line.</b> A sore arm is common and expected. The flu isn't. The people who gain most from vaccination are adults over 65, pregnant women, anyone with long-term illness, and health workers.</div>`,
+  r:[["Nichol KL, et al. Side effects associated with influenza vaccination in healthy working adults: a randomized, placebo-controlled trial. Arch Intern Med 1996;156:1546-50.","https://pubmed.ncbi.nlm.nih.gov/8687262/"],["World Health Organization. Vaccines against influenza: WHO position paper, May 2022. Wkly Epidemiol Rec 2022;97:185-208.","https://www.who.int/publications/i/item/who-wer9719"]]},
+ {s:"tb-still-here",d:"2026-12-09",tags:["Tuberculosis","Global health"],t:"Tuberculosis is ancient, curable, and still killing over a million people a year",sum:"TB remains one of the deadliest infections in the world. The biggest gap isn't treatment, it's the people never diagnosed.",
+  b:`<p>Tuberculosis killed about 1.23 million people in 2024, according to the WHO's latest global report. It's one of the oldest diseases we know, and still one of the deadliest infections we have.</p>
+<p>It spreads through the air when someone with TB in the lungs coughs, talks or sings. The symptoms are easy to brush off:</p>
+<ul><li>A cough lasting two weeks or more</li><li>Fevers and drenching night sweats</li><li>Weight loss you can't explain</li><li>Sometimes, blood in the sputum</li></ul>
+<h2>The part people don't hear enough</h2>
+<p>TB is curable. Treatment succeeds in about 88% of people with drug-sensitive TB worldwide. The problem is everyone who never gets diagnosed, roughly one in five of those who fall ill each year, who stay unwell and can keep passing it on.</p>
+<div class="bottom"><b>Bottom line.</b> If you or someone at home has been coughing for more than two weeks, ask your doctor about a TB test. Getting tested is easy, and in many countries, including Qatar, TB care is provided through public health services.</div>`,
+  r:[["World Health Organization. Global Tuberculosis Report 2025. Geneva: WHO; 2025.","https://www.who.int/teams/global-programme-on-tuberculosis-and-lung-health/tb-reports"]]},
+ {s:"infliximab-cns-tb",d:"2026-11-20",tags:["Tuberculosis","My research"],t:"From my research: infliximab when TB of the brain gets worse on treatment",sum:"Our scoping review on adding infliximab for paradoxical reactions in central nervous system TB. Promising signals, low-certainty evidence.",
+  b:`<p>Tuberculous meningitis and other forms of TB in the brain and spinal cord kill or disable nearly half of the adults they affect. Much of that damage isn't caused by the bacteria directly but by the body's inflammatory response, driven largely by a signalling molecule called TNF-alpha.</p>
+<p>Some patients get worse after starting the right TB treatment and steroids. We call these paradoxical reactions, or IRIS when they happen as the immune system recovers, for example after HIV treatment starts. Infliximab, an antibody that blocks TNF-alpha, is increasingly used off-label for this. Our team wanted to know what the evidence actually shows.</p>
+<h2>What we found</h2>
+<p>Following PRISMA-ScR methods, we searched five databases and Google Scholar up to July 2026 and mapped 22 studies. There is no randomised trial. Most of the evidence is case reports and case series.</p>
+<ul><li>In the only controlled cohort, infliximab was linked to higher six-month disability-free survival: 63.3% versus 31.7%.</li><li>Mortality was lower (6.7% versus 21.7%), but the difference wasn't statistically significant.</li><li>A lower-dose (5 mg/kg) cohort reported 60% disability-free survival at three months.</li><li>Response to the first dose predicted the overall outcome, and serious drug-related harm was rare.</li></ul>
+<div class="bottom"><b>Bottom line.</b> The evidence is observational and low certainty, but it points one way. Infliximab is a reasonable add-on for severe, steroid-refractory paradoxical reactions. It doesn't replace corticosteroids. What we need next is a randomised trial.</div>`,
+  r:[["Sasi S, et al. Adjunctive infliximab for paradoxical reactions and immune reconstitution inflammatory syndrome in central nervous system tuberculosis: a scoping review. Expert Rev Anti Infect Ther 2026.","https://doi.org/10.1080/14787210.2026.2758349"]]}
+];
+NOTES.sort((a,b)=>b.d.localeCompare(a.d));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=d=>{const [y,m,dd]=d.split("-").map(Number);return new Date(y,m-1,dd).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})};
+const mins=n=>Math.max(2,Math.round(n.b.replace(/<[^>]+>/g," ").split(/\s+/).length/200));
+const card=n=>`<a class="card" href="#note-${n.s}"><div>${n.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div><h3>${esc(n.t)}</h3><p>${esc(n.sum)}</p><div class="meta">${fmt(n.d)} · ${mins(n)} min read</div></a>`;
+
+// socials
+document.querySelectorAll("[data-socials]").forEach(el=>{
+  const list=el.hasAttribute("data-all")?SOCIAL:SOCIAL.slice(0,4);
+  el.innerHTML=list.map(s=>`<a class="soc" href="${s.h}" rel="noopener me"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${s.i}"/></svg>${s.n}</a>`).join("");
+});
+document.getElementById("homeNotes").innerHTML=NOTES.slice(0,3).map(card).join("");
+
+// evidence list
+const tags=["All",...new Set(NOTES.flatMap(n=>n.tags))];let curTag="All";
+const tagBox=document.getElementById("noteTags"),noteQ=document.getElementById("noteQ");
+tagBox.innerHTML=tags.map(t=>`<button class="chip" data-t="${esc(t)}" aria-pressed="${t==="All"}">${esc(t)}</button>`).join("");
+function drawNotes(){
+  const q=noteQ.value.trim().toLowerCase();
+  const list=NOTES.filter(n=>(curTag==="All"||n.tags.includes(curTag))&&(!q||(n.t+" "+n.sum+" "+n.b+" "+n.tags.join(" ")).toLowerCase().includes(q)));
+  document.getElementById("noteList").innerHTML=list.map(card).join("");
+  document.getElementById("noteEmpty").hidden=list.length>0;
+}
+tagBox.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;curTag=b.dataset.t;tagBox.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));drawNotes()});
+noteQ.addEventListener("input",drawNotes);drawNotes();
+
+function showNote(slug){
+  const n=NOTES.find(x=>x.s===slug),v=document.getElementById("noteView");
+  if(!n){v.innerHTML=`<h1>Note not found</h1><p><a href="#evidence">Back to all notes</a></p>`;return}
+  const i=NOTES.indexOf(n),nx=NOTES[i+1];
+  v.innerHTML=`<p class="small"><a href="#evidence">← All evidence notes</a></p><div>${n.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div><h1>${esc(n.t)}</h1><p class="mute small">Dr Sreethish Sasi · ${fmt(n.d)} · ${mins(n)} min read</p><div class="body">${n.b}</div><h2 style="font-size:22px;margin-top:32px">References</h2><ol class="refs">${n.r.map(r=>`<li>${esc(r[0])} <a href="${r[1]}" rel="noopener">${esc(r[1].replace(/^https:\/\//,""))}</a></li>`).join("")}</ol><p class="disc">Education only, not medical advice. Please talk to your own doctor before changing any treatment. <a href="#legal">Disclaimer</a></p>${nx?`<p><a class="btn line" href="#note-${nx.s}">Next: ${esc(nx.t)}</a></p>`:""}`;
+  document.title=n.t+" | Dr Sreethish Sasi";
+}
+
+// publications
+const pubQ=document.getElementById("pubQ"),pubFirst=document.getElementById("pubFirst");
+function drawPubs(){
+  const q=pubQ.value.trim().toLowerCase(),fo=pubFirst.getAttribute("aria-pressed")==="true";
+  const list=PUBS.filter(p=>(!fo||p.f)&&(!q||(p.t+" "+p.j+" "+p.a).toLowerCase().includes(q)));
+  document.getElementById("pubCount").textContent=`Showing ${list.length} of ${PUBS.length} papers`;
+  let out="",yr="";
+  for(const p of list){
+    if(p.y!==yr){yr=p.y;out+=`<h2 class="yr">${esc(yr)}</h2>`}
+    out+=`<div class="pub"><div><div class="t">${esc(p.t)}${p.f?'<span class="fa">First author</span>':""}</div><div class="s">${esc(p.a)}. <i>${esc(p.j)}</i>, ${esc(p.y)}.</div></div><div class="l">${p.doi?`<a href="https://doi.org/${encodeURI(p.doi)}" rel="noopener">DOI</a>`:""}<a href="https://pubmed.ncbi.nlm.nih.gov/${esc(p.pmid)}/" rel="noopener">PubMed</a></div></div>`;
+  }
+  document.getElementById("pubList").innerHTML=out||`<p class="mute">No papers match that search.</p>`;
+}
+pubQ.addEventListener("input",drawPubs);
+pubFirst.addEventListener("click",()=>{pubFirst.setAttribute("aria-pressed",pubFirst.getAttribute("aria-pressed")!=="true");drawPubs()});
+drawPubs();
+
+// router
+const views=[...document.querySelectorAll("[data-view]")];
+const titles={home:"Dr Sreethish Sasi, MD",evidence:"Evidence notes | Dr Sreethish Sasi",research:"Research | Dr Sreethish Sasi",about:"About | Dr Sreethish Sasi",contact:"Contact | Dr Sreethish Sasi",legal:"Disclaimer and privacy | Dr Sreethish Sasi"};
+function route(){
+  let h=(location.hash||"#home").slice(1),v=h;
+  if(h.startsWith("note-")){v="note";showNote(h.slice(5))}
+  if(!views.some(x=>x.dataset.view===v)){v="home"}
+  views.forEach(x=>x.hidden=x.dataset.view!==v);
+  if(v!=="note")document.title=titles[v];
+  const navKey=v==="note"?"evidence":v;
+  document.querySelectorAll("nav.main a").forEach(a=>a.toggleAttribute("aria-current",a.getAttribute("href")==="#"+navKey)||a.getAttribute("href")!=="#"+navKey||a.setAttribute("aria-current","page"));
+  document.querySelectorAll("nav.main a").forEach(a=>{if(a.getAttribute("href")==="#"+navKey)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  window.scrollTo(0,0);
+}
+addEventListener("hashchange",route);route();
+document.getElementById("yr").textContent=new Date().getFullYear();
+
+// contact form
+const form=document.getElementById("contactForm"),st=document.getElementById("cStatus");
+try{const d=JSON.parse(localStorage.getItem("contactDraft")||"{}");for(const k of ["cName","cEmail","cMsg"])if(d[k])document.getElementById(k).value=d[k]}catch(e){}
+form.addEventListener("input",()=>{try{localStorage.setItem("contactDraft",JSON.stringify({cName:cName.value,cEmail:cEmail.value,cMsg:cMsg.value}))}catch(e){}});
+form.addEventListener("submit",async e=>{
+  e.preventDefault();
+  let ok=true;
+  const chk=(id,good)=>{const f=document.getElementById(id).closest(".field");f.classList.toggle("invalid",!good);if(!good)ok=false};
+  chk("cName",cName.value.trim().length>1);
+  chk("cEmail",/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cEmail.value.trim()));
+  chk("cMsg",cMsg.value.trim().length>5);
+  chk("cAgree",cAgree.checked);
+  st.className="status";
+  if(!ok){st.textContent="Please check the highlighted fields.";st.className="status show err";return}
+  if(form.botcheck.value)return;
+  if(!SITE.formEndpoint){st.textContent="The form isn't connected yet, so nothing was sent.";st.className="status show err";return}
+  cSend.disabled=true;cSend.textContent="Sending…";
+  try{
+    const r=await fetch(SITE.formEndpoint,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({_subject:"Website message: "+cType.value,_template:"table",name:cName.value,email:cEmail.value,topic:cType.value,message:cMsg.value})});
+    const j=await r.json().catch(()=>({}));if(!r.ok||j.success==="false"||j.success===false)throw new Error(r.status);
+    st.textContent="Thank you. Your message has been sent, and I'll reply by email.";st.className="status show ok";form.reset();try{localStorage.removeItem("contactDraft")}catch(e){}
+  }catch(err){st.textContent="Sorry, the message didn't go through. Please try again later, or message me on LinkedIn.";st.className="status show err"}
+  cSend.disabled=false;cSend.textContent="Send message";
+});
+}
+</script>
+</body>
+</html>
